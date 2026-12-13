@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自由落体中的物体会变成薄片吗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#162f3d;font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1260px;margin:auto;padding:23px 30px}header,.bar,.labels,.tools,.row,.keys,.buttons,.caption{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:18px}h1,h2,p{margin:0}h1{font-size:clamp(24px,2.35vw,33px);letter-spacing:.01em;line-height:1.3}h2{font-size:18px}
+.eyebrow{font-size:12px;color:#3c6877;letter-spacing:.12em;margin-bottom:6px;font-weight:600}
+button,select{font:inherit;cursor:pointer;border:1px solid #bbccd0;border-radius:7px;background:white;color:#162f3d;padding:6px 11px;white-space:nowrap}button:hover,select:hover{background:#ecf3f4}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #e59852;outline-offset:2px}
+select{margin-left:7px;font-weight:600}article{background:white;border:1px solid #d2dee0;border-radius:13px;overflow:hidden}
+.small,label{color:#4f6b78;font-size:14px}.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace}
+.viewer{background:#0e2531;color:#eef5fb;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side{position:relative;height:clamp(285px,30vw,365px);min-width:0}.side+div{border-left:1px solid #354a56}
+.side canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.side canvas:active{cursor:grabbing}
+.labels,.caption{position:absolute;left:19px;right:19px;pointer-events:none}.labels{top:15px;align-items:flex-start}.labels .num{color:#8fbcce;font-size:13px;margin-right:8px}.labels b{font-weight:500;color:#c8e2ec;font-size:14px}.caption{bottom:12px;color:#c4d8df;font-size:13px;gap:3px}
+.bar{border-top:1px solid #344b56;padding:10px 20px;background:#112e3c;color:#c1d5df;flex-wrap:wrap;font-size:13px}
+.bar button{color:#d6e4ed;background:#163849;border-color:#486573;font-size:13px;padding:4px 10px}.bar button:hover{background:#27556b}.buttons,.keys{justify-content:flex-start;gap:7px}
+.keys i{width:10px;height:10px;border-radius:50%}.keys{gap:5px}.keys span{margin-right:5px}
+.body{padding:16px 22px 18px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.metrics span{font-size:13px;color:#567380}.metrics strong{display:block;line-height:1.4;font:600 25px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#16374b}
+.metrics .accent strong{color:#b14329}.timeline{position:relative;margin:7px 0 15px}.timeline svg{display:block;width:100%;height:37px}.timeline input{width:100%;display:block;margin:-3px 0 0;height:19px;accent-color:#0d6d72;cursor:pointer}
+#play{background:#155367;border-color:#155367;color:white;min-width:78px}
+.tools{flex-wrap:wrap}.focus{color:#ad4022}.note{background:#edf5f4;border-radius:8px;padding:10px 14px;margin-top:15px;font-size:14px;color:#1c5054;min-height:43px}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:14px;color:#45616e;margin:17px 0 14px}.foot b{color:#183446;margin-right:7px}
+details{border-top:1px solid #d2dee0;padding-top:10px;font-size:14px;color:#416271}summary{cursor:pointer}details p{max-width:90ch;margin:8px 0}a{color:#126b72}
+@media(max-width:860px){main{padding:14px 12px}.labels,.caption{left:12px;right:12px}.bar{padding:9px 13px}.body{padding:13px}.metrics strong{font-size:21px}.labels b{font-size:12px}.caption{font-size:12px}.labels h2{font-size:16px}.buttons{gap:5px}button{padding:6px 8px;font-size:14px}}
+@media(max-width:690px){header{flex-wrap:wrap;gap:9px;margin:0 2px 12px}header label{display:flex;align-items:center;justify-content:space-between;width:100%}.side{height:clamp(191px,52vw,275px)}.labels,.caption{left:7px;right:7px;flex-flow:column;gap:1px}.labels{top:7px}.labels .num{display:none}.labels h2{font-size:14px}.labels b,.caption{font-size:11px}.caption{bottom:6px}.caption span+span{display:none}.bar{padding:8px 10px;gap:6px}.bar,.bar button{font-size:12px}.body{padding:11px}.metrics{grid-template-columns:repeat(6,1fr);gap:6px 3px}.metrics div{grid-column:span 2}.metrics div:nth-child(n+4){grid-column:span 3}.metrics strong{font-size:18px}.metrics span{font-size:12px}#play{min-width:56px}.buttons{gap:4px}.tools .buttons{justify-content:space-between;width:100%}button{padding:6px;font-size:13px}.foot{grid-template-columns:1fr;gap:10px}.note,.foot{font-size:13px}.small{font-size:12px}.timeline{margin:3px 0 7px}.timeline svg{height:27px}.note{margin-top:10px}.bar .buttons{width:100%;justify-content:space-between}h1{font-size:clamp(18px,5.1vw,23px)}.buttons{flex-wrap:wrap}}
+</style></head>
+<body><main><header><div><div class="eyebrow">空间降维研究　/　04　·　厚壁中的物质</div><h1>自由落体中的物体会变成薄片吗？</h1></div>
+<label>晶格参数 ω<select id="omega"><option value="1">1　较软</option><option value="2" selected>2　中等</option><option value="20">20　较硬</option></select></label>
+</header>
+<article><section class="viewer">
+<div class="side"><canvas tabindex="0" aria-label="自由粒子，可拖动和按方向键旋转"></canvas><div class="labels"><h2><span class="num">A</span>自由粒子</h2><b>允许彼此穿过</b></div><div class="caption"><span id="freeText"></span><span>无相互作用</span></div></div>
+<div class="side"><canvas tabindex="0" aria-label="含接触排斥和可断裂键的晶格"></canvas><div class="labels"><h2><span class="num">B</span>三层晶格</h2><b id="connected"></b></div><div class="caption"><span id="bodyText"></span><span>断裂后保留排斥</span></div></div>
+</section>
+<div class="bar"><div class="keys"><span>初始方位晶面</span><i style="background:#57a6f9"></i><i style="background:#67d4d9"></i><i style="background:#f0ebcd"></i><i style="background:#ffbe67"></i><i style="background:#f28264"></i>　<span>拖动同步旋转</span></div>
+<div class="buttons"><button id="defaultView">斜视</button><button id="face">看分层</button><button id="side">看交叉</button><button id="bonds">隐藏键</button></div></div>
+<div class="body">
+<div class="metrics">
+<div><span>固有时</span><strong id="clock"></strong></div><div><span>圆半径比</span><strong id="ratio"></strong></div>
+<div class="accent"><span>累计断键</span><strong id="damage"></strong></div><div><span>最大块节点数</span><strong id="largest"></strong></div><div><span>晶格紧致向尺度</span><strong id="compact"></strong></div></div>
+<div class="timeline"><svg id="track" viewBox="0 0 1020 40" preserveAspectRatio="none" aria-label="累计断键趋势"></svg>
+<input type="range" id="step" min="0" max="51" step="1" aria-label="采样帧"></div>
+<div class="tools"><div class="buttons"><button id="play">重播</button><button id="start">释放</button><button class="focus" id="cross">自由交叉</button><button id="break">初见断键</button><button id="end">末帧</button></div><div class="small">橙线为累计断键　·　按采样帧前进　<span id="count" class="num"></span></div></div>
+<p class="note" id="insight"></p></div></article>
+<div class="foot">
+<p><b>看分层</b>选 ω = 2，点“末帧”和“看分层”。同色节点来自同一方位晶面。五种颜色之间的键全部断开，同一晶面内的键仍在。</p>
+<p><b>看交叉</b>点击“自由交叉”和“看交叉”。左边径向间距接近零，右边仍有宽度。两图共用同一比例。虚线圆标出初始球的轮廓，点的大小只为方便辨认。</p>
+</div>
+<details><summary>数据来源、时钟与适用范围</summary>
+<p>两组从相同的 55 个位置静止释放，初始紧致圆半径为外部的 90%，末帧为 5%。紧致圆从一开始就存在。背景取直线双场模型，外部圆半径为 1/8 个 AdS 长度，取最近邻间距为 10⁻⁹ 个 AdS 长度。使用局域低速线性潮汐近似。试验样品不反作用于几何，材料参数没有做实物标定。</p>
+<p>横轴为按快度采样的 51 帧及独立插入的自由交叉帧。后段固有时间间隔更短。播放只依次显示计算样本，不按实际时间匀速播放。初见断键指首个出现断键的显示帧。细分积分步上另有逐键断裂时间。三轴尺寸为各轴均方根相对于初始值的比。破裂后的尺寸包含全部碎片。</p>
+<p>X 为径向，Y 为方位向，Z 为紧致向。投影会遮挡重叠的节点，可旋转检查。球形样品的三层由初始到球心的距离划分。画面颜色按初始方位晶面分成五组，与材料层数无关。各时刻坐标由数值求解得到，利用反射对称压缩到最近邻间距的百万分之一。显示的五块只适用于当前参数和晶向。</p>
+<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M2-falling-material.md">材料推导</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M4-normal.md">几何及稳定性</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/results/falling_normal_bonds.csv">逐键数据</a></details>
+</main>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id),views=[...document.querySelectorAll('canvas')],palette=['#57a6f9','#67d4d9','#f0ebcd','#ffbe67','#f28264'],slider=$('step');
+let idx=51,w='2',az=.16,el=1.03,drag,links=true,handle=0;
+const {cos,sin,PI,hypot}=Math;
+function coords(which,frame){
+ const q=d.samples[which].xyz[frame];
+ return d.points.map(([k,x,y,z])=>[q[k][0]*x/1e6,q[k][1]*y/1e6,q[k][2]*z/1e6]);
+}
+function components(edges){
+ const g=d.points.map((_,i)=>i);
+ for(let [i,j] of edges){const a=g[i],b=g[j];for(let k=0;k<55;k++)if(g[k]===a)g[k]=b}
+ const sizes=Array.from(new Set(g),a=>g.filter(e=>e===a).length);
+ return [sizes.length, Math.max(...sizes)];
+}
+function draw(canvas,points,edges){
+ const W=canvas.clientWidth,H=canvas.clientHeight,r=window.devicePixelRatio||1;
+ if(W<50||H<95)return;
+ if(canvas.width!==Math.round(W*r)||canvas.height!==Math.round(H*r)){canvas.width=Math.round(W*r);canvas.height=Math.round(H*r)}
+ const ctx=canvas.getContext('2d');ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,W,H);
+ const span=Math.min(...views.map(c=>c.clientWidth));
+ const s=Math.min((span-20)/6.65,(H-(window.innerWidth<=690?83:72))/6.65);
+ ctx.translate(W/2,H/2+(window.innerWidth<=690?10:5));
+ function project([x,y,z]){
+  const a=x*cos(az)-y*sin(az),b=x*sin(az)+y*cos(az);
+  return [s*a,-s*(b*sin(el)+z*cos(el)),b*cos(el)-z*sin(el)];
+ }
+ function line(a,b,c,l){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=c;ctx.lineWidth=l;ctx.stroke()}
+ ctx.strokeStyle='#38505b';ctx.lineWidth=1;ctx.setLineDash([2,5]);ctx.beginPath();ctx.arc(0,0,s*2,0,2*PI);ctx.stroke();ctx.setLineDash([]);
+ for(let i=0;i<3;i++){
+  const a=project([0,1,2].map(j=>j===i?3.1:0));
+  if(hypot(a[0],a[1])<.6*s)continue;
+  line([0,0],a,'#7faaba48',1);
+  ctx.font='12px system-ui';ctx.fillStyle='#96b5c3';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillText('XYZ'[i],a[0],a[1]);
+ }
+ const q=points.map(project);
+ if(links)for(let [i,j] of edges){
+  const same=d.points[i][4]===d.points[j][4];
+  line(q[i],q[j],same?palette[d.points[i][4]+2]+'ac':'#cadbe363',same?1.65:1.05);
+ }
+ q.map((p,i)=>[p,i]).sort(([a],[b])=>b[2]-a[2]).forEach(([[x,y,z],i])=>{
+   ctx.beginPath();ctx.arc(x,y,Math.max(2.2,Math.min(5.4,s*.126)),0,PI*2);
+   ctx.fillStyle=palette[d.points[i][4]+2];ctx.fill();ctx.strokeStyle='#102633';ctx.lineWidth=.8;ctx.stroke()
+ });
+}
+const broken=(i)=>d.samples[w].breaks.filter(t=>t<=i).length;
+const rms=(p,k)=>Math.sqrt(p.reduce((a,q)=>a+q[k]**2,0)/48);
+function show(i){
+ idx=Math.min(51,Math.max(0,i));slider.value=idx;
+ const free=coords(0,idx),mat=coords(w,idx),edges=d.links.filter((_,j)=>d.samples[w].breaks[j]>idx);
+ const [n,big]=components(edges),lost=216-edges.length;
+ draw(views[0],free,[]);draw(views[1],mat,edges);
+ $('clock').textContent=d.times[idx][0].toFixed(5);$('ratio').textContent=d.times[idx][1].toFixed(4);
+ $('damage').textContent=lost+' / 216';$('largest').textContent=big+' / 55';$('compact').textContent=rms(mat,2).toFixed(3)+' ×';
+ $('freeText').textContent='径向 '+(idx===d.focus?'≈ 0':rms(free,0).toFixed(3)+' ×');
+ $('bodyText').textContent='径向 '+rms(mat,0).toFixed(3)+' ×';
+ $('connected').textContent=n===1?'保持连通':n+' 个连通块';$('count').textContent=(idx+1)+' / 52';
+ const path=d.times.map((_,j)=>(j?'L':'M')+j*20+' '+(38-36*broken(j)/216)).join('');
+ $('track').innerHTML='<path d="'+path+'L1020 40H0Z" fill="#fcf1e8"/><path d="'+path+'" stroke="#cc6532" fill="none" stroke-width="2.5"/><path d="M'+20*d.focus+' 1V40" stroke="#8aa0a9" stroke-dasharray="3 3"/><path d="M'+20*idx+' 0V40" stroke="#155367" stroke-width="3"/>';
+ $('insight').textContent=idx===d.focus?'自由组正在发生径向交叉。晶格的径向尺度仍为初始的 '+(100*rms(mat,0)).toFixed(1)+'%，此时已断 '+lost+' 条键。':idx===51&&w==='2'?'144 条跨晶面键全部断开。剩余 72 条键把 55 个节点分成五块，每块分别有 9、12、13、12、9 个节点。':!lost?'两组处在同一潮汐场中。此刻晶格仍有全部 216 条连接键。':n===1?'已经断开 '+lost+' 条键，55 个节点仍连成一块。断键数和碎块数衡量不同的变化。':'晶格分为 '+n+' 块。尺寸读数计入全部碎片，不能代表某一块的形变。';
+ if(!handle)$('play').textContent=idx===51?'重播':'播放'
+}
+function stop(){clearInterval(handle);handle=0}
+function jump(n){stop();show(n)}
+$('play').onclick=()=>{if(handle){jump(idx);return}if(idx===51)show(0);$('play').textContent='暂停';handle=setInterval(()=>{if(idx===50)stop();show(idx+1)},230)};
+$('start').onclick=()=>jump(0);$('end').onclick=()=>jump(51);$('cross').onclick=()=>jump(d.focus);$('break').onclick=()=>jump(Math.min(...d.samples[w].breaks));slider.oninput=()=>jump(+slider.value);
+$('omega').onchange=e=>{w=e.target.value;jump(idx)};
+function view(a,b){az=a;el=b;show(idx)}
+$('defaultView').onclick=()=>view(.16,1.03);$('face').onclick=()=>view(0,PI/2);$('side').onclick=()=>view(0,0);
+$('bonds').onclick=()=>{links=!links;$('bonds').textContent=links?'隐藏键':'显示键';show(idx)};
+for(const cv of views){
+ cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,el];cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(drag)view(drag[2]+(e.clientX-drag[0])*.012,drag[3]+(e.clientY-drag[1])*.012)};
+ cv.onlostpointercapture=()=>drag=null;
+ cv.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();view(az+.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),el+.1*((e.key==='ArrowUp')-(e.key==='ArrowDown')))}
+}
+new ResizeObserver(()=>show(idx)).observe(views[0]);show(51);
+</script></body></html>
