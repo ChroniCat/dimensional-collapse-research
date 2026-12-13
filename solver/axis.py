@@ -28,7 +28,10 @@ def orbit(lam, ri=.9, speed=0., scale=1.):
     if lam > pi/omega+1e-14:
         raise ValueError('Only the first return is tabulated')
     d = j/(ui*omega)
-    c, s = cos(omega*lam), sin(omega*lam)
+    # On the first return the unwrapped time reaches +pi/scale. Rounding
+    # omega*lam just past pi would otherwise make atan2 jump to -pi.
+    phase = min(pi, omega*lam)
+    c, s = cos(phase), sin(phase)
     if abs(c) < 1.e-15:
         c = 0.
     a, b = ui*c, d*s

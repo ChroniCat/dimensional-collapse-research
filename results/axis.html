@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穿过零半径 · 空间降维研究 05</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#132f41;font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1260px;margin:auto;padding:22px 30px}h1,h2,p{margin:0}h1{font-size:clamp(24px,2.4vw,33px);line-height:1.4}h2{font-size:17px;color:white;font-weight:600}
+.tag{letter-spacing:.12em;font-size:12px;font-weight:650;color:#377180;margin-bottom:4px}
+header,.row,.controls,.legend,.nav,.numbers{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:18px;flex-wrap:wrap}button,input{cursor:pointer;font:inherit}button{border:1px solid #b3c8cd;border-radius:7px;background:white;padding:6px 12px;white-space:nowrap;color:#143246}button:hover{background:#ebf4f5}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ee9054;outline-offset:2px}
+.speed{font-size:14px;color:#42606e;min-width:259px}.speed input{width:100%}input{margin:0;accent-color:#167579}.value,.numbers b{font:600 21px/1.4 ui-monospace,monospace;color:#195866;font-variant-numeric:tabular-nums}
+article{border-radius:13px;border:1px solid #ccdadd;background:white;overflow:hidden}.panes{display:grid;grid-template-columns:1.15fr 1fr;gap:1px;background:#314b59}.pane{background:#0d2532;min-width:0;padding:15px 20px;color:#accad4}.pane button{font-size:13px;color:#d4e6ed;border-color:#466775;background:#16394a;padding:4px 9px}.pane button:hover{background:#255064}
+canvas{display:block;width:100%;height:clamp(240px,24vw,318px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.legend,.sub{font-size:13px}.legend span{white-space:nowrap}.legend b{font:600 15px ui-monospace,monospace}.warm{color:#ffb85d}.mint{color:#69dfd6}.legend{justify-content:flex-start;gap:18px;flex-wrap:wrap}.row small{color:#9fbfcc}
+.bottom{padding:16px 22px}.numbers{justify-content:space-between;gap:15px;font-size:13px;color:#486978}.numbers b{display:block;font-size:23px;color:#16374b}.numbers .key{color:#ae512a}.track{margin:17px 0 13px}#time{width:100%;display:block}#play{background:#145469;color:#fff;min-width:82px;border-color:#145469}.nav{justify-content:flex-start;gap:6px}.controls{flex-wrap:wrap}.sub{color:#53727c}.notice{background:#e9f4f3;color:#1b555b;border-radius:8px;padding:11px 14px;margin-top:15px;font-size:14px}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:14px;color:#486675;margin:14px 0}.foot b{color:#162f40;margin-right:8px}details{border-top:1px solid #d3e1e3;padding-top:12px;color:#4c6775;font-size:14px}details p{margin:10px 0;max-width:90ch}summary{cursor:pointer}a{color:#036f78}
+@media(max-width:850px){main{padding:14px}.pane{padding:11px 12px}.bottom{padding:13px}.legend{font-size:12px;gap:8px}.numbers b{font-size:18px}.numbers{gap:4px;font-size:12px}.foot{gap:12px}.nav button{padding:6px 8px;font-size:14px}#play{min-width:55px}}
+@media(max-width:690px){.panes{grid-template-columns:1fr}.pane{padding:9px 12px}.speed{width:100%;min-width:0}header{margin-bottom:10px}.foot{grid-template-columns:1fr}.legend{justify-content:space-between}canvas{height:187px}#cloud{height:146px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.numbers b{font-size:17px}.nav{flex-wrap:wrap;gap:4px}.nav button{font-size:13px;padding:5px 7px}.sub,.legend{font-size:12px}.notice{font-size:13px;margin-top:10px}#play{min-width:48px}.track{margin:12px 0}h2{font-size:15px}.value{font-size:17px}main{padding:12px 10px}h1{font-size:23px}}
+</style>
+<main>
+<header><div><div class="tag">空间降维研究　/　05　·　正则轴</div><h1>圆周缩到零，粒子会去哪里？</h1></div>
+<div class="speed"><label class="row" for="speed">对照粒子初始圆周速度 <span class="value" id="vel"></span></label><input id="speed" type="range" min="0" max="90" step="1" value="40"></div></header>
+<article><section class="panes">
+<div class="pane"><div class="row"><h2>两条自由落体轨迹</h2><button id="view">沿轴看</button></div>
+<canvas id="cap" aria-label="径向与紧致方向的等距曲面，拖动调整角度" tabindex="0"></canvas>
+<div class="legend"><span class="mint">● 零圆周速度</span><span class="warm">● 对照粒子</span><span>白色十字为轴心</span></div></div>
+<div class="pane"><div class="row"><h2>随体粒子球</h2><small>仅跟踪青色轨迹</small></div>
+<canvas id="cloud" aria-label="微小粒子球在平行移动标架中的三维分布" tabindex="0"></canvas>
+<div class="legend"><span>径向 X　<b id="dx"></b></span><span>方位 Y　<b id="dy"></b></span><span>紧致 Z　<b id="dz"></b></span></div></div>
+</section>
+<div class="bottom">
+<div class="numbers">
+<div>切片时间 τ<b id="clock"></b></div>
+<div>青色固有时 λ<b id="proper"></b></div>
+<div>青色圆半径<b id="r0"></b></div>
+<div>橙色圆半径<b id="rv"></b></div>
+<div>橙色最小半径<b id="limit" class="key"></b></div>
+<div>青色位置映射秩<b id="rank" class="key"></b></div>
+</div>
+<div class="track"><input id="time" aria-label="切片时间" type="range" min="0" max="1200" step="1" value="900"></div>
+<div class="controls"><div class="nav"><button id="play">播放</button><button id="start">释放</button><button id="hit">到达轴心</button><button id="after">穿过后</button><button id="reset">复位</button></div><span class="sub">拖动时间或画面　·　轨迹由测地线解析式实时计算</span></div>
+<p class="notice" id="insight"></p></div>
+</article>
+<div class="foot"><p><b>如何读轨迹</b>网格是固定方位的二维截面，曲面上的长度与模型一致。实线是已走过的路径，虚线是后续路径。调节速度只改变橙色轨迹。</p>
+<p><b>如何读粒子球</b>虚线圆是初始球的投影，颜色跟踪初始径向位置。数值为有向间距比，负号表示两侧互换。两幅图各有自己的尺度。</p></div>
+<details><summary>几何、精度与观察范围</summary><p>这是一个具有光滑轴心的四维双标量解。两粒子都从圆半径 0.9、径向速度为零处出发。外部圆半径和切片参数均取 1。速度以光速 c 为单位。画面按共同的切片时间 τ 从 0 播到 2π/3，观察者各有自己的固有时间。可拖动两幅图或用方向键旋转。</p>
+<p>固定切片及方位后，曲面度量为 dρ² + tanh²ρ dξ²。画面以 r = tanh ρ 作回转半径，高度满足 (dh/dρ)² = 1 − (dr/dρ)²。轨迹透过网格显示，画面采用正交投影。移动标记的大小不代表粒子半径。</p>
+<p>粒子球是假设无内力且起始相对速度为零的无穷小点集。秩指初始间距到当前间距的线性映射。轴心仍有三个局域空间方向。相遇后无碰撞粒子互相穿过，不能据此推断固体能穿过自身。这里不涉及从均匀空间生成轴心的过程。</p>
+<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M4-axis.md">解析推导</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/results/axis_beam.csv">测地偏离数据</a></details></main>
+<script>
+const $=id=>document.getElementById(id), {cos,sin,sqrt,atan2,atanh,cosh,PI,hypot,tanh}=Math;
+const ri=.9, ci=1/sqrt(1-ri**2), ui=ci*ri, cyan='#69dfd6',gold='#ffb85d',limit=2*PI/3;
+function orbit(tau,v){
+ tau=Math.min(PI,Math.max(0,tau));
+ const j=ri*v/sqrt(1-v*v), w=hypot(1,j), d=j/(ui*w);
+ const phase=atan2(ci*sin(tau),hypot(1,d)*cos(tau)), t=phase/w;
+ const a=ui*(Math.abs(cos(phase))<1e-14?0:cos(phase)), b=d*sin(phase), C=hypot(1,a,b);
+ return {t,r:hypot(a,b)/C, p:(a*cos(j*t)-b*sin(j*t))/C, q:(a*sin(j*t)+b*cos(j*t))/C,C};
+}
+const H0=sqrt(2)-atanh(1/sqrt(2));
+function height(r){let u=sqrt(2-r*r);return H0-u+atanh(1/u)}
+let view=.88, roll=.18, az=.62, el=.31, active=0, drag=null;
+function context(cv){
+ const w=cv.clientWidth,h=cv.clientHeight,k=window.devicePixelRatio||1;
+ if(w<30||h<30)return;
+ if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}
+ const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);
+ return {w,h,c}
+}
+function path(c,p,col,size=1,dash=[]){
+ c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.lineWidth=size;c.strokeStyle=col;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function dot(c,x,y,r,col,edge='#0c2331'){c.beginPath();c.arc(x,y,r,0,2*PI);c.fillStyle=col;c.fill();c.strokeStyle=edge;c.lineWidth=1;c.stroke()}
+const seq=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
+function surface(tau,v){
+ const box=context($('cap'));if(!box)return;
+ const {w,h,c}=box, scale=Math.min((w-30)/3.12,(h-23)/2), offset=height(tanh(2.45))/2;
+ function project(p,q){
+  const r=hypot(p,q),u=p*cos(roll)-q*sin(roll),b=q*cos(roll)+p*sin(roll);
+  return [w/2+scale*((height(r)-offset)*cos(view)+b*sin(view)), h/2-scale*u]
+ }
+ for(let i=0;i<=16;i++){
+  const r=tanh(2.45*i/16);path(c,seq(100,t=>project(r*cos(t*2*PI),r*sin(t*2*PI))),'#385766',.85);
+ }
+ for(let i=0;i<24;i++){
+  const a=i*PI/12;path(c,seq(72,t=>project(tanh(2.45*t)*cos(a),tanh(2.45*t)*sin(a))),'#304b59',.9);
+ }
+ const [a,b]=project(0,0);
+ for(let [vx,vy] of [[1,0],[0,1]])path(c,[[a-11*vx,b-11*vy],[a+11*vx,b+11*vy]],'#e2f2fa',1.4);
+ for(let [speed,col] of [[0,cyan],[v,gold]]){
+  const f=t=>{const r=orbit(t,speed);return project(r.p,r.q)};
+  path(c,seq(120,x=>f(tau+x*(limit-tau))),col+'ad',1.7,[4,4]);
+  path(c,seq(160,x=>f(x*tau)),col,2.2);
+  dot(c,...f(tau),speed?5.5:6.4,col)
+ }
+}
+const seeds=[];
+for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++)for(let k=-4;k<=4;k++)if(i*i+j*j+k*k<=16)seeds.push([i/4,j/4,k/4]);
+function cloud(x,y,z){
+ const box=context($('cloud'));if(!box)return;
+ const {w,h,c}=box,s=Math.min((w-16)/4.45,(h-15)/4.45);
+ c.translate(w/2,h/2);c.beginPath();c.setLineDash([3,4]);c.arc(0,0,s,0,PI*2);c.strokeStyle='#557786';c.lineWidth=1;c.stroke();c.setLineDash([]);
+ function proj(a,b,d){
+   let u=a*cos(az)-d*sin(az),v=d*cos(az)+a*sin(az);
+   return [s*u,-s*(b*cos(el)+v*sin(el)),v*cos(el)-b*sin(el)]
+ }
+ const pts=seeds.map(([a,b,d])=>[...proj(a*x,b*y,d*z),a]);
+ pts.sort((a,b)=>b[2]-a[2]).forEach(([i,j,k,l])=>dot(c,i,j,Math.max(2,Math.min(4,s*.065)),l<-.15?'#63acef':l>.15?'#ffc169':'#79ddd2'));
+}
+const num=x=>x.toFixed(4), val=(id,x)=>$(id).textContent=x;
+function show(){
+ let i=+$('time').value,v=+$('speed').value/100,tau=i*limit/1200;
+ const f=orbit(tau,0), g=orbit(tau,v), x=i===900?0:cos(f.t), y=f.C*cosh(tau)/ci,z=ci*x/f.C;
+ surface(tau,v);cloud(x,y,z);val('view',view===PI/2?'斜视':'沿轴看');val('vel',v.toFixed(2)+' c');val('clock',num(tau));val('proper',num(f.t));val('r0',num(f.r));val('rv',num(g.r));val('limit',num(v/ci));val('rank',i===900?'1 / 3':'3 / 3');
+ for(const [id,a] of [['dx',x],['dy',y],['dz',z]])val(id,a.toFixed(3));
+ val('insight',(i===900?'径向和紧致向间距同时归零，粒子球瞬间排成一条线。轴心的空间仍有三个局部方向。':i>900?'青色粒子已经穿过轴心，径向和紧致向的邻居互换位置，粒子球恢复三维。':i===0?'两条轨迹从同一点释放。':'青色粒子正在接近轴心，两个方向的尺度都在缩小。')+(v===0?'两粒子初始速度相同，轨迹完全重合。':'橙色粒子的最近半径为 '+num(v/ci)+'。'));
+ val('play',active?'暂停':i===1200?'重播':i===900?'从头播放':'播放');
+}
+function go(i){cancelAnimationFrame(active);active=0;$('time').value=i;show()}
+$('play').onclick=()=>{if(active){go(+$('time').value);return}let start=+$('time').value;if(start===1200||start===900)start=0;
+ let t0=performance.now();function tick(t){let i=start+Math.max(0,Math.floor((t-t0)/10));
+ if(start<900&&i>=900)i=Math.max(900,i-100);
+ if(i>=1200){go(1200);return}
+ $('time').value=i;active=requestAnimationFrame(tick);show()}active=requestAnimationFrame(tick)};
+$('time').oninput=e=>go(e.target.value);$('speed').oninput=show;
+$('start').onclick=()=>go(0);$('hit').onclick=()=>go(900);$('after').onclick=()=>go(1200);
+$('reset').onclick=()=>{view=.88;roll=.18;az=.62;el=.31;$('speed').value=40;go(900)};
+$('view').onclick=()=>{view=view===PI/2 ? .88 : PI/2;roll=0;show()};
+function rotate(c,dx,dy){if(c.id==='cap'){view+=dx;roll+=dy}else{az+=dx;el+=dy}show()}
+for(const c of [$('cap'),$('cloud')]){
+ c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!drag)return;rotate(c,(e.clientX-drag[0])*.012,(e.clientY-drag[1])*.012);drag=[e.clientX,e.clientY]};
+ c.onlostpointercapture=()=>drag=null;
+ c.onkeydown=e=>{let k=e.key;if(k.startsWith('Arrow')){e.preventDefault();rotate(c,.1*((k==='ArrowRight')-(k==='ArrowLeft')),.1*((k==='ArrowDown')-(k==='ArrowUp')))}}
+}
+new ResizeObserver(show).observe($('cap'));show();
+</script></html>

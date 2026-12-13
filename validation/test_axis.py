@@ -54,6 +54,13 @@ class Axis(unittest.TestCase):
                 self.assertAlmostEqual(f['eta'], sinh(rho)*sin(theta), delta=5e-9)
             self.assertAlmostEqual(tanh(abs(sol.y[0,25])), abs(vel)*sqrt(1-ri**2), delta=2e-10)
 
+    def test_return_time_branch(self):
+        for ri, vel in ((.5, .1), (.99, .01), (.99, .25), (.9, -.4)):
+            om = sqrt(1+(ri*vel)**2/(1-vel*vel))
+            times = [orbit(i*pi/(20*om), ri, vel, 1.3)['tau'] for i in range(21)]
+            self.assertTrue(all(a < b for a, b in zip(times, times[1:])))
+            self.assertAlmostEqual(times[-1], pi/1.3, places=13)
+
     def test_jacobi(self):
         for ri in (.2, .9):
             for t in (0, .6, pi/2, 2.7, pi):
