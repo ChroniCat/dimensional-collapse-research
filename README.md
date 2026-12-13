@@ -1,12 +1,41 @@
 # 空间降维研究
 
+## 第五轮 · 圆周缩到零，空间还剩几个方向？
+
+[穿轴实验](results/axis.html) · [晶格断裂对照](results/orientation.html) · [第五轮检查点](research-log/round5.md) · [数据审计](validation/audit_round5.py)
+
+下载上面两个 HTML 文件，分别用浏览器打开。穿轴实验里，青色粒子沿半径落向轴心，橙色粒子带有圆周速度。右侧跟踪青色粒子周围的一小团自由粒子。把分辨阈值设为 5%，依次点击色带的“面”“线”“面”，比较下列三个读数。
+
+| 量 | 通过轴心前后的变化 | 含义 |
+|---|---|---|
+| 可分辨的主轴数 | 3 → 2 → 1 → 2 → 3 | 有多厚能被测到。将阈值降至 1%，两段“面”的时长各缩短约五倍 |
+| 位置映射的精确秩 | 3 → 1 → 3 | 初始相对速度为零的无穷小粒子球有两个方向同时聚焦，粒子随后穿过彼此 |
+| 局域空间维数 | 始终为 3 | 换到轴心处光滑的坐标，三个空间方向都存在 |
+
+[正则轴解](theory/M4-axis.md)的圆轨道在轴上确实缩成一个点。轴从初始时刻就存在。在固定圆对称、光滑时空和无轴初态的条件下，[依赖域论证](theory/M4-persistence.md)排除了轴在初值决定的区域内凭空出现。另给出了不需要圆对称的自由粒子聚焦时长界。尚未得到能把一片三维空间持续转化为二维的动力学机制。
+
+| 研究方向 | 第五轮结果 |
+|---|---|
+| [M2 材料](theory/M2-orientation.md) | 205 次计算。两份仅相差 0.004° 的 55 点晶格，因两条连接键的存亡，末帧最大块分别有 13 和 37 点。另证明了一类带初始误差的晶格在有限时间内精确共面的概率为零 |
+| [M3 量子](theory/M3-window.md) | 缩小方位探测窗时，两种选态的梯度差在初始切片按对数增大。另对无固定点的周期圆推导出紧致化应力差的符号和下界。正则轴不满足该拓扑条件 |
+| [M4 几何](theory/M4-critical.md) | 一族解的曲率不变量一致有界，但指定落体者的潮汐迹量级随半径反差按六次方增长。[第四轮主模型的耦合谱](theory/M4-polar.md)还显示，通过外部真空检验并不足以保证过渡层稳定 |
+
+~~~bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s validation -q
+python -m validation.polar_proof
+python -m validation.audit_round5
+python -m experiments.round5 --output reproduced --jobs 4
+python -m validation.audit_round5 reproduced
+~~~
+
+## 第四轮 · 共用一个几何背景
+
 **当自由粒子恰好排成一个面，受内力约束的物体会怎样？** 在同一条下落轨迹上，把 55 个初始位置分别当作自由粒子和有短程排斥、可断键的晶格。自由粒子发生径向交叉时，中等刚度晶格仍有初始径向尺寸的 **74.8%**。继续落到紧致圆半径为外部 5% 的位置，晶格断开 144 条键，分为五块。
 
 ![两个样品同尺度对照。中列侧视显示自由组交叉时晶格仍有宽度，末列斜视显示五个连通块。](results/fracture.svg)
 
 下载 [fracture.html](results/fracture.html) 用浏览器离线打开。选“自由交叉”和“看交叉”检查径向尺寸，再选“末帧”和“看分层”检查断键。拖动任一幅图可同步旋转。三种材料各与自由组共享 52 个时刻，按采样帧播放，固有时间间隔不均匀。
-
-## 第四轮 · 共用一个几何背景
 
 [研究检查点](research-log/round4.md) · [逐帧数据](results/falling_normal_history.csv) · [断键时刻](results/falling_normal_bonds.csv) · [量子模式](results/modes_radial.csv) · [联合审计](validation/audit_round4.py)
 
@@ -154,4 +183,4 @@ for speed in (0.0, -0.45, -0.60):
     print(speed, theory.critical_v, theory.outcome, measured)
 ```
 
-无相互作用极限和加入粒子间相互作用后的对照见 [M2](theory/M2.md)。三个方向的最新研究边界及恢复入口见[第四轮检查点](research-log/round4.md)。
+无相互作用极限和加入粒子间相互作用后的对照见 [M2](theory/M2.md)。三个方向的最新研究边界及恢复入口见[第五轮检查点](research-log/round5.md)。
