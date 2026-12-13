@@ -73,7 +73,10 @@ def plot(folder, preview=None):
     fig.text(.578, .048, "●   Crosses", color=BLUE, fontweight="bold", fontsize=10)
     fig.text(.699, .048, "×   Returns", color=ORANGE, fontweight="bold", fontsize=10)
     fig.text(.820, .048, "━   Analytic threshold", color=INK, fontsize=10)
-    fig.savefig(folder / "phase.svg", metadata={"Date": None})
+    svg = folder / "phase.svg"
+    fig.savefig(svg, metadata={"Date": None})
+    lines = svg.read_text(encoding="utf-8").splitlines()
+    svg.write_text("\n".join(line.rstrip() for line in lines)+"\n", encoding="utf-8")
     if preview:
         fig.savefig(preview, dpi=105)
     plt.close(fig)

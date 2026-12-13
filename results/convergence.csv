@@ -1,0 +1,6 @@
+step_cap,steps,observed,px_error
+1,29,transmit,2.963928030453e-06
+0.5,54,transmit,3.665069747694e-08
+0.25,107,transmit,2.984839597708e-10
+0.125,213,transmit,6.442069100387e-13
+0.0625,424,transmit,9.992007221626e-16

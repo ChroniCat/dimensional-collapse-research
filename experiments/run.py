@@ -138,8 +138,9 @@ def run(folder):
     write(folder, "examples", (plane_case(v, j) for v, j in [
         (0., 0.), (0., .02), (0., .10), (0., .50), (-.45, .1), (-.6, .1), (.6, .5)]))
     vc = predict(Plane(), Initial()).critical_v
-    write(folder, "critical", (plane_case(vc+delta, .1, duration=100.)
-          for delta in (-1e-4, -1e-6, 0., 1e-6, 1e-4)))
+    for name, horizon in [("critical", 100.), ("critical_long", 3200.)]:
+        write(folder, name, (plane_case(vc+delta, .1, duration=horizon)
+              for delta in (-1e-4, -1e-6, 0., 1e-6, 1e-4)))
     for name, experiment in [("affine", coordinate_checks), ("convergence", refinement),
                              ("uniform", uniform_checks), ("disk", disk_cases),
                              ("null", null_integrals)]:
