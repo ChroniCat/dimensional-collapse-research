@@ -1,4 +1,36 @@
-# 空间降维研究 · M1 单粒子动力学
+# 空间降维研究
+
+**圆周缩小后，粒子云会变成一张薄片吗？** 我们把预先周期化的一个空间方向放入真空圆柱引力波解，计算 512 个自由粒子的测地线。脉冲聚焦时，云团的圆周方向尺度约为横向尺度的 **0.427%**。随后厚度回升，横向分布没有同步复原。全程保留三个局部空间维度。
+
+![三时刻同尺度投影，颜色跟踪粒子初始分层](results/cloud.svg)
+
+[联合实验及测量定义](research-log/M2-M4.md) · [逐粒子坐标](results/pulse_cloud_points.csv) · [按时间查看](results/pulse_cloud.csv)
+
+## 已验证的模型与适用范围
+
+| 路线 | 研究结果 | 核心限制 |
+|---|---|---|
+| [M1 单粒子](theory/M1.md) | 从守恒量求穿透和反射阈值 | 外部给定的平移界面 |
+| [M2 多粒子](theory/M2.md) | 圆周动量可以转移，整团同时进入仍有上界 | 瞬时相互作用用于比较，不是协变材料模型 |
+| [M4 平面几何](theory/M4.md) | 完整正则光线上的平均零能量条件限制横截面变化 | 两个空间对称方向，横截面全程正则 |
+| [M4 静态精确解](theory/M4-Melvin.md) | Melvin 外支存在小圆周区域，有限能量有质量粒子的可达范围有限 | 静态轴对称磁场 |
+| [M4 动态精确解](theory/M4-pulse.md) | 圆周可以暂时大幅缩小，有界半径比上的反差长期消失 | 有限能量、极化圆柱真空波 |
+
+这些实验没有建立维度消失的机制。联合实验用无碰撞试验粒子，未引入物质对几何的反作用。M2 相互作用实验与 M4 真空实验分别计算。
+
+### 复现 M2 与 M4
+
+在仓库根目录安装依赖并运行。仅检查已提交结果可省略最后两行。
+
+~~~bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s validation -v
+python -m validation.audit_followup
+python -m experiments.followup --output reproduced
+python -m validation.audit_followup reproduced
+~~~
+
+## M1 单粒子动力学
 
 **一个正在缩小的空间方向，能让粒子进入小半径区吗？** 在给定的模型里，答案取决于粒子沿该方向的运动和界面的速度。相同粒子遇到静止界面会反射，遇到足够快的迎面界面却能穿透。
 
@@ -65,4 +97,4 @@ for speed in (0.0, -0.45, -0.60):
     print(speed, theory.critical_v, theory.outcome, measured)
 ```
 
-下一步在多粒子模型中先复现无相互作用极限，再单独引入粒子间相互作用。研究记录会区分数学结论、指定背景的条件性结果和需要额外物理假设的问题。
+无相互作用极限和加入粒子间相互作用后的对照见 [M2](theory/M2.md)。当前研究边界及下一次可直接复现的起点见[联合检查点](research-log/M2-M4.md)。
