@@ -60,6 +60,10 @@ def bounds(x, c=Q(9, 10), delta2=Q(1, 10**8)):
 
 
 def scaled_bounds(c, zz, w, f, unit):
+    return squared_bounds(c*c, zz, w, f, unit)
+
+
+def squared_bounds(c2, zz, w, f, unit):
     """All tests are homogeneous in (f, unit), of degree 1 or 2."""
     y = 1-zz
     n = (1+7*w)/2
@@ -70,9 +74,9 @@ def scaled_bounds(c, zz, w, f, unit):
     g1 = -n1*y/4+n*zz/2-(n2/n-n1*n1/(n*n))*y/4+n1*zz/(2*n)+zz
     U = unit+f*(1-n*y/4)
     W2 = -4*T*g1-2*g*((n+n1/n)*T+f*(n*y-2*zz))
-    S = c*c*g*g*n*f*T
+    S = c2*g*g*n*f*T
     # Over both signs of W', these squared tests guarantee beta>0 and m²>0.
-    H = 8*U-c*c*W2
+    H = 8*U-c2*W2
     # A square completion in the coupled metric/tangent scalar sector.
     d = Q(3, 2)+w
     e = 1+(n+n1/n)/2

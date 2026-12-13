@@ -10,12 +10,16 @@ from validation.normal_proof import I
 
 
 def signs(c, X, v, f, unit):
+    return squared_signs(c*c, X, v, f, unit)
+
+
+def squared_signs(c2, X, v, f, unit):
     """Lower bound B and the square remainder on the exterior branch."""
     y, n = 1-X, (1+7*v)/2
     g = 1-n*y/4+7*v*(1-v)*y/(4*n)+X/2
     U = unit+f*(1-n*y/4)
     D = (15*(unit+f)-3*n*y*f)/4
-    C = c*c*n*f*(unit+y*f)
+    C = c2*n*f*(unit+y*f)
     return U, U*U-C*g*g, D, D*D-C*(4*g+1)**2
 
 
