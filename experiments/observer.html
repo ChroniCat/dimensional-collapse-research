@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自由落体中的一瞬 ｜ 空间降维研究</title>
+<style>
+:root{--ink:#142e3a;--gray:#536c78;--line:#d6e0e3;--paper:#f4f7f7;--red:#b94320;--green:#007665;--blue:#295dbe;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1250px;margin:auto;padding:24px 30px 20px}header,.row,.group,.actions,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:18px}h1{font-size:clamp(24px,2.25vw,34px);line-height:1.25;margin:7px 0 0;letter-spacing:.015em}h2{margin:0;font-size:19px}p{margin:0}.top{font-size:12px;color:#356370;font-weight:650;letter-spacing:.11em}.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #c4d1d7;border-radius:7px;padding:7px 12px;white-space:nowrap;transition:background .15s}
+button:hover,select:hover{background:#eef4f5}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #f19445;outline-offset:3px}
+label{color:var(--gray);font-size:14px}select{margin-left:8px;color:var(--ink);font-weight:600}
+article{background:white;box-shadow:0 4px 16px #16334407;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.grid{display:grid;grid-template-columns:51% 49%}.scene{background:#0d2430;color:#eaf6fa;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;min-width:0}
+.scene .head{position:absolute;top:17px;left:20px;right:20px;z-index:1;pointer-events:none}.head h2{font-size:15px;font-weight:550}.scene button{padding:4px 10px;color:#d5eaf0;border:1px solid #ffffff45;background:#15323f;font-size:13px;pointer-events:auto}.scene button:hover{background:#204754}
+canvas{width:100%;display:block;touch-action:none;cursor:grab;height:100%;position:absolute;inset:0}canvas:active{cursor:grabbing}.scene aside{position:absolute;bottom:17px;left:20px;right:20px;display:flex;justify-content:space-between;color:#a9c1cb;font-size:13px;pointer-events:none}
+.data{padding:21px 23px 17px;min-width:0}.tag{font-size:13px;font-weight:600;color:#925026;background:#fff0e4;padding:3px 10px;border-radius:15px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:19px 0 3px}.values span{display:block;font-size:14px;font-weight:550}.values i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:7px;background:currentColor}.values b{font-size:clamp(21px,2.1vw,30px);font-weight:600}
+svg{width:100%;display:block;overflow:visible;cursor:crosshair;margin:4px 0}.note{font-size:14px;color:var(--gray);min-height:3.2em}.controls{padding:18px 24px;border-top:1px solid var(--line)}
+.actions{flex-wrap:wrap}.group{gap:8px}.actions .num{font-size:16px;font-weight:600}#play{background:#12485a;border-color:#12485a;color:white;min-width:82px}
+#play:hover{background:#0c3543}.hot{color:var(--red)}.track{margin:16px 0 0;position:relative;display:flex;align-items:center}input[type=range]{margin:0;width:100%;height:20px;accent-color:#166379;cursor:ew-resize}
+.small{font-size:13px;color:var(--gray)}.explain{margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:14px;color:var(--gray)}.explain b{color:var(--ink);margin-right:8px}
+details{border-top:1px solid var(--line);margin-top:16px;padding:11px 0;font-size:14px;color:var(--gray)}summary{cursor:pointer;color:#254c5c}details p{max-width:86ch;margin:8px 0}
+a{color:#006961} .sub{font-size:13px;color:var(--gray);margin-top:2px}
+@media(max-width:860px){main{padding:18px 15px}.data{padding:17px 16px}.head h2{font-size:14px}.controls{padding:13px 15px}.scene aside{font-size:12px}.scene .head,.scene aside{left:14px;right:14px}.explain{gap:12px}}
+@media(max-width:740px){.grid,.explain{grid-template-columns:1fr}.scene{min-height:clamp(298px,81vw,390px)}.explain{font-size:13px}.group{gap:5px}.values{margin:12px 0 0}.values b{font-size:22px}.values span{font-size:13px}main{padding:14px 10px}header{flex-wrap:wrap;gap:10px;padding:0 4px 12px}header label{display:flex;width:100%;justify-content:space-between;align-items:center}button,select{font-size:14px;padding:6px 9px}.data{padding:13px}.actions{gap:10px}.actions .group{flex:1;justify-content:space-between}.actions .num{font-size:14px}h2{font-size:17px}.note{font-size:13px}.controls{padding:12px}#play{min-width:65px}.top{font-size:11px}.scene .head{top:12px}.scene aside{bottom:12px}.grid{display:contents}article{display:flex;flex-direction:column}.scene{order:0}.controls{order:1;border-bottom:1px solid var(--line)}.data{order:2}}
+</style></head>
+<body><main>
+<header><div><div class="top">空间降维研究　/　M2 × M4　·　自由粒子</div><h1>哪一个方向先缩到零？</h1></div>
+<label>释放处的紧致圆半径<select id="start" aria-label="释放处的紧致圆半径"><option value="0.5">0.50</option><option selected value="0.9">0.90</option><option value="0.99">0.99</option></select></label></header>
+<article><section class="grid">
+<div class="scene">
+<div class="head"><h2>局域自由落体标架</h2><div class="group"><button id="side">侧视</button><button id="reset">复位视角</button></div></div>
+<canvas id="ball" tabindex="0" aria-label="同尺度粒子球。拖动或使用方向键旋转"></canvas>
+<aside><span>拖动旋转　·　三轴等比例</span><span>虚线为初始轮廓</span></aside>
+</div>
+<div class="data"><div class="row"><h2>三个方向的相对间距</h2><span class="tag" id="stage"></span></div>
+<div class="values">
+<div style="color:var(--red)"><span><i></i>径向 X</span><b class="num" id="x"></b></div>
+<div style="color:var(--green)"><span><i></i>方位向 Y</span><b class="num" id="y"></b></div>
+<div style="color:var(--blue)"><span><i></i>紧致向 Z</span><b class="num" id="z"></b></div>
+</div>
+<div class="sub">初始间距为 1。负值表示两侧的粒子交换了位置。</div>
+<svg viewBox="0 0 500 223" id="plot" role="img" aria-label="三轴有符号间距随固有时间的变化，点击曲线区定位"></svg>
+<p class="note" id="note"></p>
+</div></section>
+<div class="controls">
+<div class="actions"><div class="group"><button id="play">播放</button><button id="begin">释放</button><button id="focus" class="hot">径向交叉</button><button id="end">到达 0.05</button></div>
+<div class="group"><span class="small">固有时</span><span class="num" id="time"></span>　<span class="small">当地圆半径</span><span class="num" id="radius"></span></div></div>
+<div class="track"><input id="slider" aria-label="自由落体固有时间" type="range" min="0" max="1" step="any" value="0"></div>
+</div></article>
+<div class="explain"><p><b>如何辨认交叉</b>点击“径向交叉”后选择“侧视”，橙色的正、负端点重合。继续播放，端点穿过彼此，薄片重新有了厚度。</p>
+<p><b>这里发生了什么</b>粒子可以互相穿过。短暂变成平面的是相邻粒子位置的一阶近似，空间依然有三个方向。真实固体的内力会改变这个过程。</p></div>
+<details><summary>模型、数据与限制</summary><p>这是一个初始静止的无穷小粒子球。球面上的点是位置标记，线框方便辨认形状，均不施加内力。投影保持相同的长度比例，线和端点有固定显示宽度。局域正交投影没有计算光行时和遮挡。</p>
+<p>背景是反求有效势得到的光滑厚壁解，远处为三维反德西特空间乘圆。紧致圆预先存在，远处半径为 1。模型通过四维零能量条件，尚未找到稳定的微观物质源。</p>
+<p>每组包含 101 个积分样本和 1 个单独求根的交叉事件。按中心钟的无量纲固有时线性插值，全程播放约 14 秒。只显示从释放到当地圆半径达到 0.05 的区段。</p>
+<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M4-fall.md">推导和验证</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/results/thick_fall.csv">轨迹数据</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/results/thick_focus.csv">交叉事件</a>
+</details></main>
+<script>
+const data=__DATA__;
+const $=s=>document.getElementById(s),canvas=$('ball'),ctx=canvas.getContext('2d'),svg=$('plot'),sl=$('slider');
+let raf=0,rows,eventRow,duration,t=0,running=false,last=0,yaw=.62,elev=.28,drag=null;
+const colors=['#ff9067','#4ed9c5','#85b1ff'],ink=['#b94320','#007665','#295dbe'];
+const {sin,cos,PI,abs}=Math;
+function sample(time){
+ const j=rows.findIndex(r=>r[0]>=time);
+ if(j<=0)return j===0?rows[0]:rows.at(-1);
+ const a=rows[j-1],b=rows[j],f=(time-a[0])/(b[0]-a[0]);
+ return b.map((v,i)=>a[i]+f*(v-a[i]));
+}
+function scene(val){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.translate(w/2,h*.51);
+ let R=Math.min(w*.38,h*.352);
+ const project=([x,y,z])=>{let a=x*cos(yaw)-y*sin(yaw),b=x*sin(yaw)+y*cos(yaw);return [R*a,-R*(z*cos(elev)+b*sin(elev)),b*cos(elev)-z*sin(elev)]};
+ function line(a,b,c,l=1){ctx.lineWidth=l;ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(...a.slice(0,2));ctx.lineTo(...b.slice(0,2));ctx.stroke()}
+ function dot(a,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(a[0],a[1],r,0,PI*2);ctx.fill()}
+ ctx.setLineDash([3,5]);ctx.strokeStyle='#527181';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,R,0,PI*2);ctx.stroke();ctx.setLineDash([]);
+ const axes=[[1,0,0],[0,1,0],[0,0,1]];
+ function axis(i,step){return project(axes[i].map(v=>v*step))}
+ for(let i=0;i<3;i++){
+   let a=axis(i,-1.08),b=axis(i,1.08);line(a,b,colors[i]+'50');
+   const label=axis(i,1.14);ctx.fillStyle=colors[i];ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 14px monospace';
+   if(Math.hypot(...label.slice(0,2))>20)ctx.fillText('XYZ'[i],label[0],label[1]);
+ }
+ const pts=[],segments=[],sc=val.slice(2);
+ const point=(a,b)=>project([cos(a)*cos(b)*sc[0],sin(a)*cos(b)*sc[1],sin(b)*sc[2]]);
+ for(let i=0;i<48;i++)for(let j=0;j<=24;j++){
+   const a=i*PI/24,b=(j-12)*PI/24,P=point(a,b);
+   if(j%3===0)segments.push([P,point(a+PI/24,b)]);
+   if(i%4===0&&j<24)segments.push([P,point(a,b+PI/24)]);
+   if(j>0&&j<24&&(i%2===0||j%2===0))pts.push(P);
+ }
+ for(const [a,b] of segments)line(a,b,a[2]>0?'#8acbd835':'#9edee173',.85);
+ for(const p of pts)dot(p,p[2]>0?1:1.45,p[2]>0?'#a8cfdd73':'#d9fbfeed');
+ for(let i=2;i>=0;i--){
+   const a=axis(i,-sc[i]),b=axis(i,sc[i]);line(a,b,colors[i],1.8);dot(a,5,colors[i]);dot(a,3,'#132c38');dot(b,4,colors[i]);
+ }
+}
+const X=x=>37+450*x/duration,Y=y=>16+111*(1-y);
+function chart(){
+ let html='';
+ for(const y of [1,.5,0,-.5])html+='<path d="M37 '+Y(y)+'H487" stroke="'+(y===0?'#90a5af':'#e3eaeb')+'"/><text x="29" y="'+(Y(y)+4)+'" text-anchor="end">'+y.toFixed(1)+'</text>';
+ for(let j=0;j<5;j++){let x=j*duration/4;html+='<text x="'+X(x)+'" y="202" text-anchor="middle">'+x.toFixed(2)+'</text>'}
+ for(let i=2;i>=0;i--)html+='<polyline fill="none" stroke="'+ink[i]+'" stroke-width="2.6" points="'+rows.map(r=>X(r[0])+','+Y(r[i+2])).join(' ')+'"/>';
+ const u=X(eventRow[0]);html+='<path d="M'+u+' 13 V185" stroke="#b94320" stroke-dasharray="4 4"/><text x="'+(u-7)+'" y="30" text-anchor="end" fill="#b94320">径向交叉</text>';
+ svg.innerHTML='<g font-size="12" fill="#5d717b" font-family="system-ui,sans-serif">'+html+'<text x="262" y="222" text-anchor="middle">固有时间</text></g><g id="cursor"/>';
+}
+function show(s){
+ t=Math.max(0,Math.min(s,duration));sl.value=t;
+ const v=sample(t),at=Math.abs(t-eventRow[0])<1e-9;
+ scene(v);$('time').textContent=t.toFixed(4);$('radius').textContent=v[1].toFixed(4);
+ for(let i=0;i<3;i++)$('xyz'[i]).textContent=v[2+i].toFixed(4);
+ $('stage').textContent=at?'径向交叉':t===0?'初始静止':t===duration?'到达目标面':t<eventRow[0]?'交叉前':'交叉后';
+ $('note').textContent=at?'径向间距为零。此刻紧致向仍保留初始长度的 '+(100*v[4]).toFixed(1)+'%，方位向保留 '+(100*v[3]).toFixed(1)+'%。':t<eventRow[0]?'从静止释放。橙色实心点和空心点标出径向两端，观察它们何时交换位置。':'径向已反转。当前体积为初始值的 '+(100*abs(v[2]*v[3]*v[4])).toFixed(4)+'%，三个方向的间距都大于零。';
+ $('cursor').innerHTML='<path d="M'+X(t)+' 13 V185" stroke="#183c4a" stroke-width="1.2"/>'+ink.map((c,i)=>'<circle cx="'+X(t)+'" cy="'+Y(v[i+2])+'" r="4.7" fill="'+c+'" stroke="white" stroke-width="1.7"/>').join('');
+}
+function pause(){cancelAnimationFrame(raf);running=false;$('play').textContent=t===duration?'重播':'播放'}
+function seek(v){show(v);pause()}
+function load(){rows=data[$('start').value];eventRow=rows.find(r=>r[2]===0);duration=rows.at(-1)[0];sl.max=duration;chart();seek(0)}
+function frame(now){if(!running)return;show(t+Math.min(100,now-last)*duration/14000);last=now;if(t>=duration)pause();else raf=requestAnimationFrame(frame)}
+$('play').onclick=()=>{if(running){pause();return}if(t>=duration)show(0);running=true;$('play').textContent='暂停';last=performance.now();raf=requestAnimationFrame(frame)};
+$('focus').onclick=()=>seek(eventRow[0]);$('begin').onclick=()=>seek(0);$('end').onclick=()=>seek(duration);
+$('start').onchange=load;sl.oninput=()=>seek(+sl.value);
+$('reset').onclick=()=>{yaw=.62;elev=.28;scene(sample(t))};$('side').onclick=()=>{yaw=0;elev=0;scene(sample(t))};
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,elev];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.012;elev=drag[3]+(e.clientY-drag[1])*.012;scene(sample(t))}};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();yaw+=.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));elev+=.1*((e.key==='ArrowUp')-(e.key==='ArrowDown'));scene(sample(t))};
+svg.onclick=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());seek((p.x-37)*duration/450)};
+new ResizeObserver(()=>scene(sample(t))).observe(canvas);load();
+</script></body></html>

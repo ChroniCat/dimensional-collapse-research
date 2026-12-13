@@ -1,5 +1,34 @@
 # 空间降维研究
 
+**一团自由粒子真的能在一瞬间变成一个面吗？** 在本轮构造的扩张厚壁几何中，无穷小粒子球的三个方向有一个先聚焦到零。这时紧致方向还保留原长的 **70.8%**。先归零的是径向间距，随后粒子穿过彼此，左右位置互换。空间本身始终有三个局部方向。
+
+![自由粒子球的等比例双视图](results/fall.svg)
+
+下载 [fall.html](results/fall.html) 后用浏览器打开。可旋转、拖时间或选择“径向交叉”。所有位置来自[测地偏离计算](theory/M4-fall.md)，播放器按中心固有时间插值。三个起点各有 101 帧和一个单独定位的交叉事件。
+
+## 本轮三个研究方向
+
+| 检验 | 结果 | 目前的边界 |
+|---|---|---|
+| [M2 物体会保持完整吗？](theory/M2-material.md) | 同一脉冲下，三种晶格分别断 164、44、0 条键。最硬的一组几乎保持球形 | 局域小样品，参数未经材料标定。[另看有初速的自由粒子](theory/M2-warm.md) |
+| [M3 能否忽略第三方向的量子激发？](theory/M3.md) | 固定横向动量下的激发能可以趋零，积分所有横向动量后的每面积能量却发散 | 自由标量场、外部指定的均匀收缩，未反馈给几何 |
+| [M4 小半径区域能持续扩大吗？](theory/M4-thick.md) | 在负真空能外部，构造出反差超过 20 倍的连续厚壁解，四维零能量条件有整数证书 | 预先存在紧致圆。[简单四维源](theory/M4-bubble.md)有稳定性障碍，未建立成核机制 |
+
+[本轮检查点及复现方法](research-log/M2-M3-M4.md) · [外区剖面](results/thick_exterior.csv) · [自由落体数据](results/thick_fall.csv) · [交叉事件](results/thick_focus.csv)
+
+这些模型各自检验一个物理环节。目前只有自由落体探针直接接入了本轮新几何。材料和量子结果不能直接移植到厚壁内。研究尚未得到三维空间彻底变成二维的机制。
+
+~~~bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s validation -q
+python -m validation.thick_proof
+python -m validation.audit_round3
+python -m experiments.round3 --output reproduced
+python -m validation.audit_round3 reproduced
+~~~
+
+## 上轮结果 · 真空引力波中的冷粒子云
+
 **圆周缩小后，粒子云会变成一张薄片吗？** 我们把预先周期化的一个空间方向放入真空圆柱引力波解，计算 512 个自由粒子的测地线。脉冲聚焦时，云团的圆周方向尺度约为横向尺度的 **0.427%**。随后厚度回升，横向分布没有同步复原。全程保留三个局部空间维度。
 
 ![三时刻同尺度投影，颜色跟踪粒子初始分层](results/cloud.svg)
@@ -97,4 +126,4 @@ for speed in (0.0, -0.45, -0.60):
     print(speed, theory.critical_v, theory.outcome, measured)
 ```
 
-无相互作用极限和加入粒子间相互作用后的对照见 [M2](theory/M2.md)。当前研究边界及下一次可直接复现的起点见[联合检查点](research-log/M2-M4.md)。
+无相互作用极限和加入粒子间相互作用后的对照见 [M2](theory/M2.md)。三个方向的最新研究边界及恢复入口见[本轮检查点](research-log/M2-M3-M4.md)。
