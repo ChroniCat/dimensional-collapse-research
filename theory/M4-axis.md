@@ -119,3 +119,5 @@ $$
 python -m experiments.axis --output reproduced
 python -m unittest validation.test_axis validation.test_critical -v
 ~~~
+
+[聚焦的持续时间与初始切片的限制](M4-persistence.md)进一步讨论这一解未能回答的两个问题。给定有限测量精度时，界面上会有两段只分辨出两个方向的时间。改变精度只改变读数，轨迹和精确秩都保持不变。

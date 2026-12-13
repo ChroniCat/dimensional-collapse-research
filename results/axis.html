@@ -13,6 +13,16 @@ canvas{display:block;width:100%;height:clamp(240px,24vw,318px);touch-action:none
 .foot{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:14px;color:#486675;margin:14px 0}.foot b{color:#162f40;margin-right:8px}details{border-top:1px solid #d3e1e3;padding-top:12px;color:#4c6775;font-size:14px}details p{margin:10px 0;max-width:90ch}summary{cursor:pointer}a{color:#036f78}
 @media(max-width:850px){main{padding:14px}.pane{padding:11px 12px}.bottom{padding:13px}.legend{font-size:12px;gap:8px}.numbers b{font-size:18px}.numbers{gap:4px;font-size:12px}.foot{gap:12px}.nav button{padding:6px 8px;font-size:14px}#play{min-width:55px}}
 @media(max-width:690px){.panes{grid-template-columns:1fr}.pane{padding:9px 12px}.speed{width:100%;min-width:0}header{margin-bottom:10px}.foot{grid-template-columns:1fr}.legend{justify-content:space-between}canvas{height:187px}#cloud{height:146px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.numbers b{font-size:17px}.nav{flex-wrap:wrap;gap:4px}.nav button{font-size:13px;padding:5px 7px}.sub,.legend{font-size:12px}.notice{font-size:13px;margin-top:10px}#play{min-width:48px}.track{margin:12px 0}h2{font-size:15px}.value{font-size:17px}main{padding:12px 10px}h1{font-size:23px}}
+.detector{margin-top:16px;padding:15px 0 0;border-top:1px solid #dce5e9;display:grid;grid-template-columns:1fr 1.7fr;gap:26px;color:#456473;font-size:14px}
+.detector strong{color:#133448;font-size:16px}.detector label{display:flex;gap:12px;align-items:center;margin-top:7px}.detector input{min-width:60px;flex:1}.detector output{font-variant-numeric:tabular-nums;width:34px;text-align:right;font-weight:bold;color:#11656a}
+#bands{display:flex;position:relative;margin:8px 0 6px;border-radius:6px;overflow:hidden}
+#bands button{border:0;border-radius:0;padding:4px 0;font-size:13px;background:#dce5eb;color:#274559;min-width:0}
+#bands .flat{background:#277979;color:white}#bands .line{background:#f6c77e;color:#603207}
+#bands button:hover{filter:brightness(.9)}#bands button:focus-visible{outline-offset:-3px}
+#cursor{position:absolute;pointer-events:none;top:0;transform:translateX(-50%);border-inline:5px solid transparent;border-top:6px solid #102c3c;filter:drop-shadow(0 1px 0 white)}
+.detector .row small{color:#456473}
+.detector small{font-size:12px}.detector b{color:#1c4e5a;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.detector{grid-template-columns:1fr;gap:9px;font-size:13px}.detector strong{font-size:14px}}
 </style>
 <main>
 <header><div><div class="tag">空间降维研究　/　05　·　正则轴</div><h1>圆周缩到零，粒子会去哪里？</h1></div>
@@ -36,14 +46,22 @@ canvas{display:block;width:100%;height:clamp(240px,24vw,318px);touch-action:none
 </div>
 <div class="track"><input id="time" aria-label="切片时间" type="range" min="0" max="1200" step="1" value="900"></div>
 <div class="controls"><div class="nav"><button id="play">播放</button><button id="start">释放</button><button id="hit">到达轴心</button><button id="after">穿过后</button><button id="reset">复位</button></div><span class="sub">拖动时间或画面　·　轨迹由测地线解析式实时计算</span></div>
-<p class="notice" id="insight"></p></div>
+<p class="notice" id="insight"></p>
+<section class="detector">
+<div><div class="row"><strong>能分辨出几个方向？</strong><b id="seen"></b></div>
+<label for="resolution">分辨阈值<input id="resolution" type="range" min="1" max="20" step="1" value="5"><output id="eps" for="resolution"></output></label>
+<small>仅计入大于阈值的主轴半长，以初始半径为单位。</small></div>
+<div><div class="row"><b>穿轴前后 · 点击色带定位</b><small id="zoom"></small></div>
+<div id="bands"><button aria-label="穿轴前，可分辨三个方向">体</button><button class="flat" aria-label="穿轴前，可分辨两个方向">面</button><button class="line" aria-label="穿轴时，可分辨一个方向">线</button><button class="flat" aria-label="穿轴后，可分辨两个方向">面</button><button aria-label="穿轴后，可分辨三个方向">体</button><i id="cursor"></i></div>
+<small id="durations"></small></div></section></div>
 </article>
 <div class="foot"><p><b>如何读轨迹</b>网格是固定方位的二维截面，曲面上的长度与模型一致。实线是已走过的路径，虚线是后续路径。调节速度只改变橙色轨迹。</p>
 <p><b>如何读粒子球</b>虚线圆是初始球的投影，颜色跟踪初始径向位置。数值为有向间距比，负号表示两侧互换。两幅图各有自己的尺度。</p></div>
 <details><summary>几何、精度与观察范围</summary><p>这是一个具有光滑轴心的四维双标量解。两粒子都从圆半径 0.9、径向速度为零处出发。外部圆半径和切片参数均取 1。速度以光速 c 为单位。画面按共同的切片时间 τ 从 0 播到 2π/3，观察者各有自己的固有时间。可拖动两幅图或用方向键旋转。</p>
 <p>固定切片及方位后，曲面度量为 dρ² + tanh²ρ dξ²。画面以 r = tanh ρ 作回转半径，高度满足 (dh/dρ)² = 1 − (dr/dρ)²。轨迹透过网格显示，画面采用正交投影。移动标记的大小不代表粒子半径。</p>
 <p>粒子球是假设无内力且起始相对速度为零的无穷小点集。秩指初始间距到当前间距的线性映射。轴心仍有三个局域空间方向。相遇后无碰撞粒子互相穿过，不能据此推断固体能穿过自身。这里不涉及从均匀空间生成轴心的过程。</p>
-<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M4-axis.md">解析推导</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/results/axis_beam.csv">测地偏离数据</a></details></main>
+<p>色带按青色粒子的固有时间标度，每次调整阈值会自动放大穿轴附近的区间。黑色三角标记当前时刻，超出区间时隐藏。点击色带会跳到对应区间中点附近，按时间条的精度取整。体、面、线表示三维测量中能分辨出的主轴数，画面始终保留实际的计算坐标。</p>
+<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M4-axis.md">解析推导</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M4-persistence.md">聚焦时长与分辨率</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/results/axis_beam.csv">测地偏离数据</a></details></main>
 <script>
 const $=id=>document.getElementById(id), {cos,sin,sqrt,atan2,atanh,cosh,PI,hypot,tanh}=Math;
 const ri=.9, ci=1/sqrt(1-ri**2), ui=ci*ri, cyan='#69dfd6',gold='#ffb85d',limit=2*PI/3;
@@ -105,11 +123,25 @@ function cloud(x,y,z){
  pts.sort((a,b)=>b[2]-a[2]).forEach(([i,j,k,l])=>dot(c,i,j,Math.max(2,Math.min(4,s*.065)),l<-.15?'#63acef':l>.15?'#ffc169':'#79ddd2'));
 }
 const num=x=>x.toFixed(4), val=(id,x)=>$(id).textContent=x;
+function detector(t,x,y,z){
+ const e=+$('resolution').value/100, A=Math.asin(e),B=Math.asin(e/(ci*sqrt(1-ri*ri*e*e))),h=1.18*A;
+ const cuts=[-h,-A,-B,B,A,h],dt=t-PI/2;
+ val('eps',Math.round(e*100)+'%');
+ val('seen',[x,y,z].filter(v=>Math.abs(v)>e).length+' / 3');
+ val('zoom','λ = π/2 ± '+num(h));
+ val('durations','按固有时间计，每段“面”持续 '+num(A-B)+'，“线”持续 '+num(2*B)+'。');
+ document.querySelectorAll('#bands button').forEach((btn,i)=>{
+  btn.style.width=(50*(cuts[i+1]-cuts[i])/h)+'%';
+  btn.onclick=()=>{const lam=PI/2+(cuts[i]+cuts[i+1])/2;go(Math.round(1200*atan2(sin(lam),ci*cos(lam))/limit))};
+ });
+ $('cursor').hidden=Math.abs(dt)>h;$('cursor').style.left=(50+50*dt/h)+'%';
+}
 function show(){
  let i=+$('time').value,v=+$('speed').value/100,tau=i*limit/1200;
  const f=orbit(tau,0), g=orbit(tau,v), x=i===900?0:cos(f.t), y=f.C*cosh(tau)/ci,z=ci*x/f.C;
  surface(tau,v);cloud(x,y,z);val('view',view===PI/2?'斜视':'沿轴看');val('vel',v.toFixed(2)+' c');val('clock',num(tau));val('proper',num(f.t));val('r0',num(f.r));val('rv',num(g.r));val('limit',num(v/ci));val('rank',i===900?'1 / 3':'3 / 3');
  for(const [id,a] of [['dx',x],['dy',y],['dz',z]])val(id,a.toFixed(3));
+ detector(f.t,x,y,z);
  val('insight',(i===900?'径向和紧致向间距同时归零，粒子球瞬间排成一条线。轴心的空间仍有三个局部方向。':i>900?'青色粒子已经穿过轴心，径向和紧致向的邻居互换位置，粒子球恢复三维。':i===0?'两条轨迹从同一点释放。':'青色粒子正在接近轴心，两个方向的尺度都在缩小。')+(v===0?'两粒子初始速度相同，轨迹完全重合。':'橙色粒子的最近半径为 '+num(v/ci)+'。'));
  val('play',active?'暂停':i===1200?'重播':i===900?'从头播放':'播放');
 }
@@ -121,7 +153,8 @@ $('play').onclick=()=>{if(active){go(+$('time').value);return}let start=+$('time
  $('time').value=i;active=requestAnimationFrame(tick);show()}active=requestAnimationFrame(tick)};
 $('time').oninput=e=>go(e.target.value);$('speed').oninput=show;
 $('start').onclick=()=>go(0);$('hit').onclick=()=>go(900);$('after').onclick=()=>go(1200);
-$('reset').onclick=()=>{view=.88;roll=.18;az=.62;el=.31;$('speed').value=40;go(900)};
+$('resolution').oninput=show;
+$('reset').onclick=()=>{view=.88;roll=.18;az=.62;el=.31;$('speed').value=40;$('resolution').value=5;go(900)};
 $('view').onclick=()=>{view=view===PI/2 ? .88 : PI/2;roll=0;show()};
 function rotate(c,dx,dy){if(c.id==='cap'){view+=dx;roll+=dy}else{az+=dx;el+=dy}show()}
 for(const c of [$('cap'),$('cloud')]){
