@@ -1,0 +1,5 @@
+worldsheet_mass_threshold,space_min,space_max,target_time_gate,coupling_upper,meaning
+10.0,-10.0,0.0,11.151292546497023,1.0000000000000004e-06,late-frame worldsheet mass; not a laboratory energy calibration
+100.0,-10.0,0.0,12.302585092994047,1.0000000000000004e-06,late-frame worldsheet mass; not a laboratory energy calibration
+1000.0,-10.0,0.0,13.453877639491068,1.0000000000000004e-06,late-frame worldsheet mass; not a laboratory energy calibration
+1000000.0,-10.0,0.0,16.907755278982137,1.0000000000000004e-06,late-frame worldsheet mass; not a laboratory energy calibration

@@ -1,0 +1,61 @@
+{
+  "casimir": {
+    "tables": 5,
+    "rows": 799,
+    "max_profile_mixed_error": 1.4727511668569548e-14,
+    "max_kernel_absolute_error": 8.538092654262552e-16,
+    "max_bessel_integral_difference": 7.771561172376096e-16,
+    "max_taylor_relative_error": 2.8076692711065248e-15
+  },
+  "kasner": {
+    "tables": 4,
+    "rows": 234,
+    "max_scaled_curvature_error": 1.1732429306123347e-15,
+    "max_heat_error": 4.440892098500626e-16,
+    "persisted_claim": "analytic thresholds, not table extrapolation"
+  },
+  "capture": {
+    "tables": 5,
+    "rows": 637,
+    "direct_constraint_error": 3.176930097624203e-16,
+    "refined_u_difference": 7.287720600601677e-11,
+    "refined_velocity_difference": 1.737108235033702e-10,
+    "independent_u_difference": 7.340777985476166e-11,
+    "independent_velocity_difference": 1.7083134906670239e-10,
+    "independent_relative_friedmann": 5.564975209391265e-10,
+    "proof_scope": "analytic capture basin and conditional invariant-set theorem; decimal trajectory not interval certified"
+  },
+  "string": {
+    "tables": 5,
+    "rows": 1395,
+    "proof_scope": "specified worldsheet model; six spectator compact dimensions; late endpoint, not finite-time removal"
+  },
+  "tables": 19,
+  "rows": 3065,
+  "sha256": {
+    "casimir_controls.csv": "138dcea21f7edfb5b10bc05f677a1a81d7df4ccfa84339a2ab904048fa6f7d57",
+    "casimir_kernel.csv": "a05d604e314e72b3302ed5a2a239c7bd454960fda1aeae5b90a47268af8f1f85",
+    "casimir_potential.csv": "23c0fef5e42353697d9b18d72ddffe3f6143748610e054b4cdae93cbe75ff9f6",
+    "casimir_taylor.csv": "a0798ffd60507d818df7b74396a39fafab2bbb84191e10911efdb524dd590ece",
+    "casimir_vacua.csv": "795eaaf840418e81263fe25f04cd8fe43ced117f53350e057bd12b7504a37b1f",
+    "compact_kasner_history.csv": "b442cdfc584634d83fae272c8cef1c922b1389534cd65b9d407c653eecbc996d",
+    "compact_kasner_nec.csv": "d830b0bc16a50be1d05c0535648336c09103727a404832629ddcecde4d0d9a23",
+    "compact_kasner_probe.csv": "530727b5b6609f7bdf5885c80b80bfdbe6d53073a2f500322798110a4c53bad7",
+    "compact_kasner_thresholds.csv": "85333b5636ef1297b4cd6b0b8c6c6848b4921ce8a20466d3fdb5a0a09286cfa9",
+    "radion_capture_controls.csv": "0133a6be8a2cfc2e6ae0051b4b2c123113d876c14c289adc1fc833f98ecf1049",
+    "radion_capture_gates.csv": "efcc23a04ca009034d5789ecf4035df7ef9d3ae84b7ec42eaef27de65a5a51f6",
+    "radion_capture_history.csv": "b6004ce197cd7696e4a0c89b29cc350f0b6891258d7b2de01bc5a03a816d45ac",
+    "radion_capture_separatrices.csv": "aaeae32998b932fb7cedf0db68dd2403b35fc26ad2f9e00cf3dc17f63b10d22b",
+    "radion_capture_shooting.csv": "3bf9b693dc0b9090abe8287e6cc4fcb59f6ccd97f2fbffdd87aa2247183a09e9",
+    "string_quench_central_charge.csv": "6a834e6f85734610e7a07101d332d3a0995daef54b37b970b8103a79403efa31",
+    "string_quench_gates.csv": "dba98b64784e0d6f463075dcae6a7eec7068548a0b73c6b3105dad9dd80917a3",
+    "string_quench_history.csv": "88aaa3d227ce1e8620be726124de669d65fe09cbd83d66cfc288a5a76bee5b92",
+    "string_quench_oscillator.csv": "906be31f4f006492689d6c6be9b9d2c225b9c9e0e9b2ca5548d4fddcb35dd058",
+    "string_quench_winding.csv": "fd47de9bc95ff9b3b7b9a8988c236463b9398cca0de758494c7beae9be1e8be8"
+  },
+  "viewer": {
+    "logic": "Node VM data/control check available",
+    "rendering": "not verified here: installed Chromium wrapper lacks the browser executable",
+    "browser_check": "optional validation/check_sustained_lab.py"
+  }
+}
