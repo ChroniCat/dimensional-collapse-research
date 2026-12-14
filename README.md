@@ -26,7 +26,7 @@ $$
 
 **正则轴的三个局域空间方向仍然存在。** 本轮闭合的是几个明确的模型问题；真正持续改变空间维数的机制、完整背景稳定性和半经典自洽性仍未得到。
 
-[第八轮研究检查点](research-log/round8.md) · [联合数据审计](validation/audit_round8.py) · [浏览器检查](validation/check_axis_round8.py)
+[第八轮研究检查点](research-log/round8.md) · [续接核验与重建差异](research-log/round8-verification.md) · [联合数据审计](validation/audit_round8.py) · [浏览器检查](validation/check_axis_round8.py)
 
 ~~~bash
 python -m pip install -r requirements.txt

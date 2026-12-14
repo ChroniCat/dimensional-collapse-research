@@ -250,7 +250,7 @@ def finite_parts(rho, coupling=0., configuration=0):
 
 
 def stress(r, coupling=0., mu=1., configuration=0):
-    """Mixed tensor diag(A,A,B,C) and static energy -A; r=1 is an exact limit."""
+    """Mixed tensor diag(A,A,B,C) and static energy -A; r=1 uses the exterior-limit formula."""
     _check_coupling(coupling)
     if not isfinite(r) or not 0 <= r <= 1 or not isfinite(mu) or mu <= 0:
         raise ValueError('Require 0<=r<=1 and mu>0')

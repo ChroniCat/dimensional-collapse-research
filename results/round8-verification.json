@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-14",
+  "scope": "Resume final verification of round eight; no new research round.",
+  "base_commit": "7d431f5e55ee6333019cd96f3a063ea4f12f2c1234712e2088c1e24ddffa562a",
+  "source_files_verified_by_git_blob_hash": 337,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "mpmath": "1.3.0",
+    "sympy": "1.14.0",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "runs": {
+    "unittest": {
+      "label": "unittest",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "validation",
+        "-q"
+      ],
+      "exit_code": 0,
+      "seconds": 118.47917727100003,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "rebuild": {
+      "label": "rebuild",
+      "command": [
+        "python",
+        "-u",
+        "-m",
+        "experiments.round8",
+        "--output",
+        "reproduced8",
+        "--jobs",
+        "3"
+      ],
+      "exit_code": 0,
+      "seconds": 195.75586809699996,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "audit_committed": {
+      "label": "audit_committed",
+      "command": [
+        "python",
+        "-u",
+        "-m",
+        "validation.audit_round8",
+        "results"
+      ],
+      "exit_code": 0,
+      "seconds": 4.696572782999965,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "audit_rebuilt": {
+      "label": "audit_rebuilt",
+      "command": [
+        "python",
+        "-u",
+        "-m",
+        "validation.audit_round8",
+        "reproduced8"
+      ],
+      "exit_code": 0,
+      "seconds": 4.199945724999907
+    }
+  },
+  "comparison": {
+    "base_commit": "7d431f5e55ee6333019cd96f3a063ea4f12f2c1234712e2088c1e24ddffa562a",
+    "tables": [
+      {
+        "file": "axis_constitutive_bounds.csv",
+        "rows": 24,
+        "byte_identical": true,
+        "original_sha256": "76545b6043e5ae279813867d428427e255493bb99a257ddac80933811eaa835e",
+        "rebuilt_sha256": "76545b6043e5ae279813867d428427e255493bb99a257ddac80933811eaa835e",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_constitutive_equilibria.csv",
+        "rows": 30,
+        "byte_identical": true,
+        "original_sha256": "8debca3638bde07a225b800297153d191bc7a7455cbe6d7bf972ca2b8695ac15",
+        "rebuilt_sha256": "8debca3638bde07a225b800297153d191bc7a7455cbe6d7bf972ca2b8695ac15",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_constitutive_lattice.csv",
+        "rows": 84,
+        "byte_identical": true,
+        "original_sha256": "ba34d925aa5208c3eec4346a02cd15a835801013114db83898e257ea25166856",
+        "rebuilt_sha256": "ba34d925aa5208c3eec4346a02cd15a835801013114db83898e257ea25166856",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_constitutive_slab.csv",
+        "rows": 78,
+        "byte_identical": true,
+        "original_sha256": "203d1bb02146bbc2bfed573ff7ff0187fd87e3f2f52532eeb09e3e74a6a76249",
+        "rebuilt_sha256": "203d1bb02146bbc2bfed573ff7ff0187fd87e3f2f52532eeb09e3e74a6a76249",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_optics_focus.csv",
+        "rows": 18,
+        "byte_identical": true,
+        "original_sha256": "e49a723e0795e86c2b5578be79c78159d13a813dbb3a4cb88ec4247caa17e64f",
+        "rebuilt_sha256": "e49a723e0795e86c2b5578be79c78159d13a813dbb3a4cb88ec4247caa17e64f",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_optics_history.csv",
+        "rows": 34,
+        "byte_identical": true,
+        "original_sha256": "06bcda6497d685ea9add5315e69829596be1f7e4da2b0f9bb34fde403d61426b",
+        "rebuilt_sha256": "06bcda6497d685ea9add5315e69829596be1f7e4da2b0f9bb34fde403d61426b",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_optics_points.csv",
+        "rows": 1870,
+        "byte_identical": true,
+        "original_sha256": "46bf9242f611bf8a5f975cc6b35b7efb532c2a2bd1d3ad3cc147786d21d095a2",
+        "rebuilt_sha256": "46bf9242f611bf8a5f975cc6b35b7efb532c2a2bd1d3ad3cc147786d21d095a2",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_phase_certificate.csv",
+        "rows": 3,
+        "byte_identical": true,
+        "original_sha256": "15fd5855a144aa747ee1e2e134219dd8e664913b4b6d718610e850614222d10d",
+        "rebuilt_sha256": "15fd5855a144aa747ee1e2e134219dd8e664913b4b6d718610e850614222d10d",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_phase_charge.csv",
+        "rows": 10,
+        "byte_identical": true,
+        "original_sha256": "e2f63a751fab16e527b7f49fb25dfbaa72939c8150863e4fb74722588a22b233",
+        "rebuilt_sha256": "e2f63a751fab16e527b7f49fb25dfbaa72939c8150863e4fb74722588a22b233",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_phase_connection.csv",
+        "rows": 25,
+        "byte_identical": true,
+        "original_sha256": "fd161994ed6a13e983c4bb4df2ae5e3d91a4ce7baa721cc2bd6183382bb09c5f",
+        "rebuilt_sha256": "fd161994ed6a13e983c4bb4df2ae5e3d91a4ce7baa721cc2bd6183382bb09c5f",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_radial_asymptotic.csv",
+        "rows": 24,
+        "byte_identical": true,
+        "original_sha256": "703b7adbc69735c2e3dad830fa732556a59bde1d7f774f332e36cd99054a814b",
+        "rebuilt_sha256": "703b7adbc69735c2e3dad830fa732556a59bde1d7f774f332e36cd99054a814b",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_radial_coefficients.csv",
+        "rows": 10,
+        "byte_identical": true,
+        "original_sha256": "c177c315960df7ea4be60886970881739b842ca8d86301213de2abcc3f859d9b",
+        "rebuilt_sha256": "c177c315960df7ea4be60886970881739b842ca8d86301213de2abcc3f859d9b",
+        "changed_numeric_cells": 0,
+        "max_absolute_difference": "0",
+        "maximum_at": {
+          "row_zero_based": null,
+          "column": null,
+          "original": null,
+          "rebuilt": null
+        }
+      },
+      {
+        "file": "axis_radial_comparison.csv",
+        "rows": 19,
+        "byte_identical": false,
+        "original_sha256": "55c5077545526d54a37356c9791710f9c3ef70e6dc06f7e010c9c6a3a251831b",
+        "rebuilt_sha256": "f81dcb0c45bd06883a5e433d89971a0ce03967c5fc895fda8e7f8cf5d4c1a91d",
+        "changed_numeric_cells": 18,
+        "max_absolute_difference": "2.4991E-16",
+        "maximum_at": {
+          "row_zero_based": 11,
+          "column": "C",
+          "original": "-0.00032258151220589955",
+          "rebuilt": "-0.00032258151220614946"
+        }
+      },
+      {
+        "file": "axis_radial_conservation.csv",
+        "rows": 18,
+        "byte_identical": false,
+        "original_sha256": "0af8a185216bd41f424285031524128c1c13f1f769d7296604e4157bdd00f3dd",
+        "rebuilt_sha256": "9188bba6aab98e67630d349d5059a6eb76d4dd70e69247864ed22c86e63e94f2",
+        "changed_numeric_cells": 108,
+        "max_absolute_difference": "5.28733E-15",
+        "maximum_at": {
+          "row_zero_based": 5,
+          "column": "derivative",
+          "original": "0.00024604120437872874",
+          "rebuilt": "0.00024604120438401607"
+        }
+      },
+      {
+        "file": "axis_radial_convergence.csv",
+        "rows": 50,
+        "byte_identical": false,
+        "original_sha256": "2ed1d351fe31f0b842dda783c1e403643fa82c5d511e34780b0b80c883ae53b0",
+        "rebuilt_sha256": "e759bcb82bfa30cfc7f9940af4ebbac218005b015c612383caa55ba622aa0f9d",
+        "changed_numeric_cells": 183,
+        "max_absolute_difference": "1.15E-14",
+        "maximum_at": {
+          "row_zero_based": 18,
+          "column": "DAbar",
+          "original": "6.5127456548622655",
+          "rebuilt": "6.512745654862277"
+        }
+      },
+      {
+        "file": "axis_radial_cutoff.csv",
+        "rows": 130,
+        "byte_identical": false,
+        "original_sha256": "e9b6429c2ef597477b2622a5c4808e65c828a68b338654486bea9a7aad3da407",
+        "rebuilt_sha256": "6e89c069b39a9d5c1336473aa6402281996f7025ce2f983897fb3a46513d0bf9",
+        "changed_numeric_cells": 52,
+        "max_absolute_difference": "1.7764E-15",
+        "maximum_at": {
+          "row_zero_based": 112,
+          "column": "subtracted_DAbar",
+          "original": "0.0006053430431656182",
+          "rebuilt": "0.0006053430431638418"
+        }
+      },
+      {
+        "file": "axis_radial_fall.csv",
+        "rows": 122,
+        "byte_identical": false,
+        "original_sha256": "730ea5ff1a66e324406d53f5aaa48912e2deb83a1f94fb4dc163f477f4d98c0f",
+        "rebuilt_sha256": "dc1177661f90158039f76cd21f35735e4b42cc6bb21b2c59df7286fb13a1739a",
+        "changed_numeric_cells": 352,
+        "max_absolute_difference": "2.4991E-16",
+        "maximum_at": {
+          "row_zero_based": 121,
+          "column": "circle",
+          "original": "-0.00032258151220589955",
+          "rebuilt": "-0.00032258151220614946"
+        }
+      },
+      {
+        "file": "axis_radial_stress.csv",
+        "rows": 72,
+        "byte_identical": false,
+        "original_sha256": "770f90dcfd1d95ddfff50d6a4f92feed4911a188dfc9039f9d9d92fd8373a330",
+        "rebuilt_sha256": "5f53c25d2d2f411af343bdd0783c70d49119f52cf48d62d59638ae0132753187",
+        "changed_numeric_cells": 262,
+        "max_absolute_difference": "3.704E-16",
+        "maximum_at": {
+          "row_zero_based": 26,
+          "column": "circle",
+          "original": "0.0015380327337888584",
+          "rebuilt": "0.001538032733788488"
+        }
+      },
+      {
+        "file": "axis_radial_zero.csv",
+        "rows": 3,
+        "byte_identical": false,
+        "original_sha256": "b1e7ae90b26ea89b273d9452413138d44fd01879259b80fdd7ce008897941f75",
+        "rebuilt_sha256": "a9d20d61bfca406877b8a7c645756cce50a8bb419b880b5a7a4e0a0f4e07e259",
+        "changed_numeric_cells": 9,
+        "max_absolute_difference": "7.0478155E-9",
+        "maximum_at": {
+          "row_zero_based": 1,
+          "column": "rho",
+          "original": "1.1955668249490594",
+          "rebuilt": "1.1955668319968749"
+        }
+      }
+    ],
+    "table_count": 19,
+    "row_count": 2624,
+    "byte_identical_tables": 12,
+    "maximum_absolute_numeric_difference": "7.0478155E-9",
+    "page": {
+      "file": "axis_round8.html",
+      "original_sha256": "b4c8bf48e591f53ce019c0dcc332fb06b8c407641c263f1154ffb50ae6c1bc50",
+      "rebuilt_sha256": "516d8f4d19eae3f8b52db9aaec68abca8afdd468643dded61bcd66a3f55dd060",
+      "byte_identical": false,
+      "html_css_js_identical_outside_payload": true
+    }
+  },
+  "physical_stress_maximum_absolute_rebuild_difference": "3.704E-16",
+  "zero_coordinate_maximum_rebuild_differences": {
+    "r": "2.1656601E-9",
+    "rho": "7.0478155E-9",
+    "residual_energy": "1.9402322901530128E-12"
+  },
+  "zero_solver_xtol_rho": 2e-08,
+  "independent_route_reviews": {
+    "material": "Riesz/Gaussian thickness constants rederived; exact slab limits and derivative identities checked with SymPy; 216 data rows independently audited.",
+    "quantum": "Local finite counterterm and scale Ward identities checked symbolically; radial Hardy gap rederived; 60-digit 24-winding exterior comparison performed.",
+    "geometry": "Endpoint Jordan data, original ODE recovery and Lie solution checked symbolically; exact rational certificates N=48,64,80 rerun."
+  },
+  "browser": {
+    "current_replay": "blocked_missing_chromium_binary",
+    "reason": "The existing /usr/bin/chromium launcher targets missing /usr/lib/chromium/chromium; no other installed browser executable was found.",
+    "prior_record": "research-log/round8.md section 6 records the previous desktop/mobile browser pass; that result was not reproduced in this resumed run.",
+    "static_payload_audit": "passed for original and independently rebuilt HTML",
+    "html_css_js_outside_data": "identical"
+  },
+  "changes": "Only one explanatory docstring and verification documentation; no numerical algorithm, model, or committed CSV/HTML data was changed."
+}

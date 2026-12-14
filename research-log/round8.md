@@ -4,6 +4,8 @@
 
 [离线交互页](../results/axis_round8.html) · [页面预览](../results/axis_round8-preview.png) · [完整复现](../experiments/round8.py) · [联合审计](../validation/audit_round8.py)
 
+[中断后续接核验](round8-verification.md)已完成全库测试、独立目录重建、逐表比对和页面数据核验。该记录另行列出本次浏览器复跑的环境限制，不与此前的浏览器通过记录混用。
+
 这些结果推进了既定模型中的物质、场和观察问题。**本轮没有使正则轴的局域空间维数从三变成二，也没有证明整个背景的完整稳定性。**
 
 ## 1. 共同背景和本轮闭合范围
