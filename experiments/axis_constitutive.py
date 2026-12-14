@@ -2,7 +2,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
-from math import exp, log, pi, sqrt
+from math import log, pi, sqrt
 from pathlib import Path
 
 from experiments.run import write

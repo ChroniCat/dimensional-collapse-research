@@ -1,6 +1,6 @@
 """Independent integral, covariance, stability and mass-scaling checks."""
 from itertools import product
-from math import exp, gamma, log, pi, sqrt
+from math import exp, log, pi, sqrt
 import unittest
 
 import numpy as np
@@ -119,7 +119,6 @@ class AxisConstitutive(unittest.TestCase):
                         r = np.linalg.norm(np.minimum(delta, side-delta))
                         energy += kernel(float(r), p)/N**2
                 self.assertAlmostEqual(model.periodic_grid_energy(d, n, p), energy, delta=2e-13)
-        points = np.column_stack([coordinates[:16, :2], np.zeros(16)])
         # Use distinct, exactly planar nonperiodic sites to isolate finite-N logic.
         points = np.array([(x, y, 0.) for x in (0., .2, .4, .6) for y in (0., .2, .4, .6)])
         self.assertEqual(np.linalg.eigvalsh(np.cov(points.T, bias=True))[0], 0.)
