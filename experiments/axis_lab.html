@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穿过零半径 · 研究实验室 06</title>
+<style>
+:root{font:15px/1.6 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:#142e3d;background:#f1f4f3;color-scheme:light;--teal:#137b7d;--gold:#c36a22;--border:#cddbdc}
+*{box-sizing:border-box}body{margin:0}main{max-width:1280px;margin:auto;padding:25px 30px 38px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.8vw,35px);line-height:1.35;letter-spacing:-.02em}h2{font-size:18px}h3{font-size:16px}.tag{font-size:12px;letter-spacing:.14em;color:#39747b;font-weight:650;margin-bottom:6px}.muted,small{color:#4d6877}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}.hero p{max-width:430px;font-size:14px}
+.tabs{display:flex;gap:5px;border-bottom:1px solid var(--border);margin-bottom:20px}.tabs button{border:0;border-radius:0;background:transparent;padding:11px 18px;border-bottom:3px solid transparent;color:#486371}.tabs button[aria-selected=true]{border-bottom-color:var(--teal);color:#0c6265;font-weight:700}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid #afc6cb;background:white;border-radius:7px;padding:6px 12px}button:hover{background:#e7f2f0}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #eb913e;outline-offset:2px}button.active{background:#d9efeb;border-color:#428c85}input{accent-color:var(--teal);cursor:pointer;min-width:0}
+[hidden]{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.wrap{flex-wrap:wrap}.toolbar{margin-bottom:12px}.choices{display:flex;gap:5px}.chips{font-size:13px;display:flex;gap:14px}.chips b,.metric b,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.board{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:white}.panes{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#3e5c67}.pane{padding:14px 20px 10px;background:#102b38;color:#b4ced6;min-width:0}.pane h2{font-size:17px;color:white}.pane small{color:#b4ced6}.badge{border:1px solid #456777;padding:2px 8px;border-radius:5px;font-size:12px}.pane canvas{width:100%;height:310px;display:block;touch-action:none;cursor:grab}.pane canvas:active{cursor:grabbing}
+.axisvalues{display:flex;justify-content:space-between;font-size:13px;gap:4px}.axisvalues b{color:#def4f7;font-family:ui-monospace,monospace}.below{padding:16px 22px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-bottom:12px}.metric{font-size:12px;color:#4c6878}.metric b{font-size:23px;display:block;color:#143c50;white-space:nowrap}.metric .accent{color:#a8561a}.slider{width:100%;display:block;margin:13px 0}.buttons{display:flex;gap:6px;flex-wrap:wrap}#play{background:#16566a;color:white;border-color:#16566a;min-width:75px}.smallbutton{font-size:13px;padding:4px 8px}.note{background:#e9f4f1;border-radius:7px;color:#235a60;font-size:14px;padding:10px 13px;margin-top:12px;min-height:42px}
+.analysis{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;margin-top:17px}.card{border:1px solid var(--border);border-radius:11px;background:white;padding:16px 20px;min-width:0}.card p{margin-top:8px;font-size:14px}.legend{display:flex;gap:15px;font-size:12px;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:14px;height:3px;background:var(--c);vertical-align:middle;margin-right:6px}
+#curve,#quantumPlot,#spectrum{display:block;width:100%;height:208px;touch-action:none}#curve{cursor:crosshair}.duration{display:flex;gap:18px;margin-top:10px;font-size:12px;color:#4b6676}.duration b{display:block;font-size:20px;color:#245760}.fine{font-size:12px;color:#56717d;margin-top:10px}.scalehint{font-size:12px;color:#486b76}.explain{margin-top:18px;border-top:1px solid var(--border);padding-top:13px;font-size:14px;color:#4d6976}.explain p{margin-top:10px;max-width:100ch}.explain summary{cursor:pointer}.explain a,a{color:#076e73}.math{font:500 21px ui-monospace,monospace;color:#1d6b70;margin:13px 0}.qgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}.qmetrics{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:18px}.qmetrics b{font-size:20px}.qtitle{margin-bottom:17px}.qcontrols{max-width:430px;display:flex;align-items:center;gap:12px;margin:12px 0}.qcontrols input{flex:1}.bounds{display:grid;grid-template-columns:1fr 1fr;gap:20px}.lambda{font:500 36px ui-monospace,monospace;color:#116c72;margin:15px 0}.boundary{padding:10px 13px;background:#f6ede0;border-radius:6px;font-size:13px;margin-top:18px;color:#6c4b20}
+@media(max-width:900px){main{padding:20px}.hero{align-items:flex-start}.hero p{max-width:330px}.pane{padding:12px}.pane canvas{height:260px}.below{padding:15px}.analysis,.qgrid{gap:12px}.card{padding:13px 15px}.metrics{gap:8px}.metric b{font-size:20px}.chips{display:none}}
+@media(max-width:660px){main{padding:15px 10px}.hero{display:block;margin-bottom:12px}.hero p{max-width:none;margin-top:9px;font-size:13px}.tag{font-size:11px}.tabs{margin-bottom:14px;gap:0}.tabs button{font-size:14px;flex:1;padding:8px 5px}.toolbar{gap:8px}.choices button{padding:5px 7px;font-size:13px}.scalehint{font-size:11px}.panes{grid-template-columns:1fr 1fr}.pane{padding:9px 7px}.pane h2{font-size:14px}.pane small{font-size:10px}.pane canvas{height:205px}.badge{padding:1px 4px;font-size:10px}.axisvalues{display:grid;grid-template-columns:1fr;gap:1px;font-size:11px}.axisvalues span{display:flex;justify-content:space-between}.metrics{grid-template-columns:repeat(3,1fr);row-gap:9px}.metric b{font-size:19px}.metric{font-size:11px}.below{padding:12px}.buttons{gap:4px}.buttons button{font-size:12px;padding:5px 7px}.row small{font-size:11px}.note{font-size:12px}.analysis,.qgrid,.bounds{grid-template-columns:1fr;gap:12px}.analysis{margin-top:12px}.card h2{font-size:16px}.card p{font-size:13px}.card{padding:13px 14px}.legend{font-size:11px;gap:10px}.qmetrics b{font-size:18px}.qcontrols{max-width:none}.qtitle{gap:8px;flex-wrap:wrap}.lambda{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+@media(max-width:660px){.pane .badge{display:none}.pane>.row{min-height:38px;align-items:flex-start}.qmetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.qmetrics .metric b{font-size:clamp(15px,4.5vw,18px)}}
+</style>
+<main>
+<header class="hero"><div><p class="tag">空间降维研究　/　06　·　正则轴</p><h1>一块物体穿过零半径</h1></div>
+<p class="muted">同一个光滑时空，分别计算物体、量子场和引力扰动。圆周在轴心闭合，局域空间仍有三个方向。</p></header>
+<nav class="tabs" role="tablist" aria-label="研究路线"><button id="tab-matter" role="tab" aria-selected="true" aria-controls="matter">物体如何变形</button><button id="tab-quantum" role="tab" aria-selected="false" aria-controls="quantum">轴心的量子场</button><button id="tab-stability" role="tab" aria-selected="false" aria-controls="stability">几何能否维持</button></nav>
+<section id="matter" role="tabpanel" aria-labelledby="tab-matter">
+<div class="row toolbar wrap"><div class="choices" aria-label="材料参数"><button class="active" data-material="0">弱 · ω = 0.5</button><button data-material="1">中 · ω = 2</button><button data-material="2">强 · ω = 8</button></div><span class="scalehint">两侧同尺度 · 拖动任一画面同步旋转</span></div>
+<article class="board">
+<div class="panes"><section class="pane"><div class="row"><h2>无内力的自由粒子</h2><span class="badge">解析对照</span></div><canvas id="free" tabindex="0" aria-label="自由粒子在随体正交标架中的分布，方向键可旋转"></canvas><div class="axisvalues" id="freeAxes"></div></section>
+<section class="pane"><div class="row"><h2>有排斥与连接键的物体</h2><span class="badge" id="bodyState"></span></div><canvas id="solid" tabindex="0" aria-label="材料粒子及存活连接键，方向键可旋转"></canvas><div class="axisvalues" id="solidAxes"></div></section></div>
+<div class="below">
+<div class="metrics"><div class="metric">中心固有时间 λ<b id="timeValue"></b></div><div class="metric">最小均方根尺度<b id="minimum" class="accent"></b></div><div class="metric">剩余连接键<b id="bondValue"></b></div><div class="metric">连通块数量<b id="groupValue"></b></div><div class="metric">最大块节点数<b id="largestValue"></b></div></div>
+<input class="slider" id="clock" aria-label="材料计算帧" type="range" min="0" max="131" value="68">
+<div class="row wrap"><div class="buttons"><button id="play">从头播放</button><button id="release">释放</button><button id="cross">中心穿轴</button><button id="thin">物体最薄</button><button id="last">末帧</button></div><div class="buttons"><button id="face" class="smallbutton">正面</button><button id="edge" class="smallbutton">侧面</button><button id="oblique" class="smallbutton">斜视</button></div></div>
+<p class="note" id="materialNote"></p>
+</div></article>
+<div class="analysis"><article class="card"><div class="row"><h2>最薄的方向有多厚</h2><small>点击曲线定位</small></div><canvas id="curve" aria-label="自由和材料最小主尺度随固有时间的变化"></canvas><div class="legend"><span style="--c:#3296a6">自由粒子</span><span style="--c:#bf722b">当前材料</span><span style="--c:#697f8a">分辨阈值</span></div></article>
+<article class="card"><div class="row"><h2>有限精度下能分辨几个方向</h2><select id="threshold" aria-label="分辨阈值"><option value=".01">1%</option><option value=".05" selected>5%</option><option value=".1">10%</option><option value=".2">20%</option><option value=".5">50%</option></select></div>
+<p id="resolutionText"></p><div class="duration"><div>材料 · 两方向时长<b id="dwellTwo"></b></div><div>材料 · 一方向时长<b id="dwellOne"></b></div></div>
+<p class="fine">按三个均方根主尺度计数，以初始尺度为 1。时长累计于 λ ∈ [0, π]。材料的精确位置秩始终为 3。</p>
+<p class="fine">圆点大小用于辨认节点，不表示真实粒子半径。视野随点集整体大小调整，两侧共用比例尺。</p></article></div>
+<details class="explain"><summary>模型、精度与有限尺寸</summary>
+<p>中心从紧致半径比 0.9 处静止释放，λ = π/2 时穿轴。两侧采用同一随体正交标架，X 为径向，Y 为方位，Z 为紧致向。物体有 55 个等质量节点和 216 条初始连接键，短程排斥作用于所有节点对，断键后不重连。三种 ω 是示例参数，尚未按现实材料标定。</p>
+<p>右侧按已计算帧显示，不在相邻帧之间插值。自由对照在同一时刻由解析式计算。尺度读数使用全体节点的二阶矩，包含分离碎块。画面是同时面中位置的正交投影，尚未追踪光线抵达相机的过程。材料演化仍采用局域线性潮汐与低速内力，格距取外部曲率长度的 10⁻⁵。接触最强时的势仅代表这个简化模型。</p>
+<p>自由对照是无穷小测地偏离。在中心的精确 Fermi 同时面上，有限格距 10⁻⁵ 的自由点集在穿轴瞬间仍有约 9.82×10⁻⁶ 和 3.05×10⁻¹⁰ 的归一化横向尺度。这比本图材料的百分比厚度小得多。<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M4-axis-finite.md">有限尺寸推导</a></p>
+<p><a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M2-axis-material.md">材料推导与三档步长检查</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/results/axis_material_history.csv">逐帧数据</a></p></details>
+</section>
+<section id="quantum" role="tabpanel" aria-labelledby="tab-quantum" hidden>
+<div class="row qtitle"><div><h2>这个轴心的量子应力有限吗？</h2><p class="muted">无质量共形耦合实标量 · 欧氏态 · 固定背景的一圈计算</p></div><label>重整化尺度 μ　<select id="mu"><option value=".5">0.5</option><option value="1" selected>1</option><option value="2">2</option></select></label></div>
+<div class="qgrid"><article class="card"><div class="row"><h3>能量密度与三个正交压力</h3><span class="mono">× L⁻⁴</span></div><canvas id="quantumPlot" aria-label="共形标量的重整化能量密度与压力随圆半径变化"></canvas><div class="legend"><span style="--c:#2b6ea7">能量密度</span><span style="--c:#18887f">方位压力</span><span style="--c:#b46b2b">径向压力</span><span style="--c:#9556ab">圆周压力</span></div>
+<div class="qcontrols"><span>轴心</span><input id="radius" aria-label="紧致圆半径比" type="range" min="0" max="1000" value="0"><span>外端</span></div><div class="row"><span>圆半径比 r</span><b class="mono" id="rValue"></b></div></article>
+<article class="card"><h3 id="quantumPlace"></h3><div class="qmetrics metrics"><div class="metric">能量密度<b id="qEnergy"></b></div><div class="metric">方位压力<b id="qAzimuth"></b></div><div class="metric">径向压力<b id="qRadial"></b></div><div class="metric">圆周压力<b id="qCircle"></b></div></div>
+<p id="qExplanation"></p><p class="fine">μ 以外部曲率长度的倒数计。有限数值和符号依赖重整化约定，轴心光滑性和两个横向压力相等保持成立。</p></article></div>
+<article class="card" style="margin-top:17px"><h2>同一个穿轴观察者测到什么</h2><p>从 r = 0.9 静止释放的观察者，到达轴心时的 Lorentz 因子约为 2.294。在 μ = 1 的约定下，他测得的能量密度约为 <b class="mono">−0.00760549 L⁻⁴</b>。与上方静止标架的读数相比有所放大，仍为有限值。</p></article>
+<details class="explain"><summary>探针与边界条件为什么重要</summary><p>本图使用无质量共形耦合标量，曲率耦合为 1/6。原有最小耦合标量只完成轴上的模式权重与局域正则性检查，其完整应力数值尚未计算。图中探针与支撑几何的双标量源各有作用。</p><p>借助共形映射，背景化为 dS₂(1) × S²(1/2)，欧氏谱可求。外端选择无对数的快衰减分支，使用 ζ 行列式处方，未另加有限 R² 或 Weyl 平方反项。完整结果含共形异常项，并通过迹、守恒和独立作用量变分检查。没有把量子应力反馈到 Einstein 方程。</p><p><a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M3-axis-quantum.md">量子推导与重整化约定</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/results/axis_quantum_stress.csv">应力数据</a></p></details>
+</section>
+<section id="stability" role="tabpanel" aria-labelledby="tab-stability" hidden>
+<div class="qtitle"><h2>保持同一物质作用量，扰动会怎样？</h2><p class="muted">固定 ℓ = 1 · 光滑轴 · 外端固定源、临界分支无对数</p></div>
+<div class="bounds"><article class="card"><h3>普通标量型耦合扰动</h3><div class="lambda">Λ ≥ 1</div><p>对全部整数圆周波数成立。径向连续区间上的正性由有理多项式证明，覆盖物质与引力耦合的必要方程。</p><p class="fine">Λ 是切片分离常数，与材料页的时间 λ 不同。这是谱下界，未计算最小本征值恰好是多少。</p></article>
+<article class="card"><h3>普通矢量型引力扰动</h3><div class="lambda">Λ<sub>min</sub> = 4√2</div><p>约为 5.656854。径向模可用 Jacobi 多项式完整求解。主函数中的一个负值特例在重建度量时无法同时满足两端条件。</p></article></div>
+<article class="card" style="margin-top:17px"><div class="row"><h2>矢量型的最低三层径向谱</h2><small>j 为圆周波数，n 为径向阶数</small></div><canvas id="spectrum" aria-label="矢量扰动的三个径向谱层与圆周波数"></canvas><div class="legend"><span style="--c:#1b8782">n = 0</span><span style="--c:#377da7">n = 1</span><span style="--c:#b17137">n = 2</span><span style="--c:#929292">无法重建的 j = n = 0</span></div></article>
+<p class="boundary">这两类普通分离扰动已通过谱下界检验。常数、嵌入坐标和 Killing 谐波，以及一般非分离初值和非线性演化，仍需继续研究。</p>
+<details class="explain"><summary>谱界如何验证</summary><p>标量型经过 Liouville 变换与 Hardy 平方配方，对 j = 0、1、2 的余矩阵检查 12 个前导主子式。它们的 Bernstein 系数用精确分数计算均为非负，至少一项严格正。再用波数单调性覆盖更高整数。数值测试独立重建四维 Ricci 张量，并核对原二次型与变换后的算子。</p><p>λ 是二维 de Sitter 切片的分离常数。这里没有把它当成材料固有频率，也没有把普通通道结论扩展为完全稳定。</p><p><a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/theory/M4-axis-stability.md">谱界推导</a>　<a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/validation/axis_stability_proof.py">精确有理数证书</a></p></details>
+</section>
+<footer class="explain"><a href="https://github.com/ChroniCat/dimensional-collapse-research/blob/main/research-log/round6.md">第六轮研究检查点</a> · 所有数值以模型尺度计 · 尚未得到空间永久失去一个方向的机制</footer>
+</main>
+<script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id), {sin,cos,sqrt,hypot,cosh,atan2,PI,log}=Math;
+const ci=1/sqrt(.19),ui=.9*ci,base=DATA.nodes.map(v=>v.slice(5)),colors=['#f2bb6d','#72d7d0','#74ace6'];
+let chosen=0,frame=DATA.materials[0].thin,az=.6,el=.2,active=0,tab='matter';
+function beam(t){const c=cos(t),X=Math.abs(t-PI/2)<1e-11?0:c,C=hypot(1,ui*c),tau=atan2(sin(t),ci*c);return[X,C*cosh(tau)/ci,ci*X/C]}
+function points(entry,f){return DATA.nodes.map(n=>[0,1,2].map(a=>n[a+1]*f.p[3*n[0]+a]/1e6))}
+function surface(id){
+ const cv=$(id),w=cv.clientWidth,h=cv.clientHeight;if(w<1)return null;
+ const px=window.devicePixelRatio||1;
+ if(cv.width!==Math.round(w*px)||cv.height!==Math.round(h*px)){cv.width=Math.round(w*px);cv.height=Math.round(h*px)}
+ const c=cv.getContext('2d');c.setTransform(px,0,0,px,0,0);c.clearRect(0,0,w,h);return{cv,c,w,h};
+}
+function project(p){const[a,b,z]=p,u=a*cos(az)-z*sin(az),v=z*cos(az)+a*sin(az);return[u,-b*cos(el)-v*sin(el),v*cos(el)-b*sin(el)]}
+function render(id,q,edges,radius){
+ const v=surface(id);if(!v)return;const{c,w,h}=v,sc=.42*Math.min(w,h)/Math.max(2.15,radius);
+ const p=q.map(v=>{const t=project(v);return[w/2+sc*t[0],h/2+sc*t[1],t[2]]});
+ c.lineWidth=.8;c.strokeStyle='#365461';c.setLineDash([3,4]);c.beginPath();c.arc(w/2,h/2,2*sc,0,2*PI);c.stroke();c.setLineDash([]);
+ const segments=edges.map(([i,j])=>({depth:(p[i][2]+p[j][2])/2,i,j}));
+ const dots=p.map((v,i)=>({depth:v[2],index:i}));const all=[...segments,...dots].sort((a,b)=>b.depth-a.depth);
+ all.forEach(o=>{if(o.index!==undefined){const n=o.index,[x,y]=p[n],r=Math.max(2,Math.min(4.4,sc*.14));c.beginPath();c.arc(x,y,r,0,PI*2);c.fillStyle=colors[DATA.nodes[n][4]];c.fill();c.strokeStyle='#ffffff35';c.lineWidth=.5;c.stroke()}else{const a=p[o.i],b=p[o.j];c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.strokeStyle='#91bdc370';c.lineWidth=1.1;c.stroke()}});
+ c.font='11px system-ui';c.fillStyle='#a7c7cf';c.lineWidth=1.3;c.strokeStyle='#a7c7cf';
+ const units=radius<6?1:radius<18?5:10,bar=units*sc;
+ c.beginPath();c.moveTo(8,h-13);c.lineTo(8+bar,h-13);c.stroke();c.fillText(units+' a',8,h-22);
+ const axisOrigin=[w-30,h-27],names=['X','Y','Z'];
+ for(let i=0;i<3;i++){const vec=[0,0,0];vec[i]=22;const pr=project(vec);c.strokeStyle=['#d49f61','#72c8c2','#7da7cf'][i];c.beginPath();c.moveTo(...axisOrigin);c.lineTo(axisOrigin[0]+pr[0],axisOrigin[1]+pr[1]);c.stroke();c.fillText(names[i],axisOrigin[0]+pr[0]-3,axisOrigin[1]+pr[1]-3)}
+}
+function line(c,coords,col,width=1.8,dash=[]){c.beginPath();coords.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle=col;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])}
+function chartFrame(id,ymin,ymax,xlabel,xmax=PI){
+ const v=surface(id);if(!v)return null;const{c,w,h}=v,L=49,R=13,T=12,B=31;
+ c.font='11px system-ui';const p=(x,y)=>[L+x/xmax*(w-L-R),T+(ymax-y)/(ymax-ymin)*(h-T-B)];
+ for(let i=0;i<5;i++){const y=ymin+i*(ymax-ymin)/4;line(c,[p(0,y),p(xmax,y)],'#e2e9e9',.8);c.fillStyle='#59727d';c.textAlign='right';let s=(Math.max(Math.abs(ymin),Math.abs(ymax))<.01)?(y*1000).toFixed(2):y.toFixed(ymax>10?0:1);c.fillText(s,L-7,p(0,y)[1]+4)}
+ c.textAlign='center';const intervals=xmax===5?5:4;for(let i=0;i<=intervals;i++){const x=xmax*i/intervals;c.fillText(x.toFixed(xmax===5?0:2),p(x,ymin)[0],h-16)}
+ c.textAlign='right';c.fillText(xlabel,w-R,h-1);c.textAlign='left';return{...v,p};
+}
+function materialCurve(m,f){
+ const ymax=Math.max(1.15,1.05*Math.max(...m.frames.map(f=>f.minimum)));
+ const out=chartFrame('curve',0,ymax,'固有时间 λ');if(!out)return;const{c,p}=out;
+ const eps=+$('threshold').value;
+ line(c,Array.from({length:241},(_,i)=>p(PI*i/240,Math.abs(cos(PI*i/240)))),'#3296a6',1.8);
+ line(c,m.frames.map(r=>p(r.t,r.minimum)),'#bf722b',2.1);
+ line(c,[p(0,eps),p(PI,eps)],'#697f8a',1,[4,4]);line(c,[p(f.t,0),p(f.t,ymax)],'#173f4c',.8,[3,3]);
+ const dot=p(f.t,f.minimum);c.beginPath();c.arc(...dot,4,0,2*PI);c.fillStyle='#bf722b';c.fill();
+ const a=p(PI/2,.94*ymax);c.fillStyle='#4c6976';c.textAlign='center';c.fillText('中心穿轴',...a);c.textAlign='left';
+}
+function axes(id,values){$(id).innerHTML=values.map((v,i)=>'<span>'+['径向 X','方位 Y','紧致 Z'][i]+' <b>'+Math.abs(v).toFixed(3)+'</b></span>').join('')}
+function showMatter(){
+ const m=DATA.materials[chosen];frame=Math.min(m.frames.length-1,Math.max(0,frame));const f=m.frames[frame],scale=beam(f.t),free=base.map(v=>v.map((q,j)=>q*scale[j])),solid=points(m,f);
+ const edges=m.edges.filter(e=>e[2]<0||f.t<e[2]-1e-11);
+ const radius=Math.max(...free.map(q=>hypot(...q)),...solid.map(q=>hypot(...q)));
+ render('free',free,[],radius);render('solid',solid,edges,radius);axes('freeAxes',scale);axes('solidAxes',f.ax);
+ $('clock').max=m.frames.length-1;$('clock').value=frame;
+ $('timeValue').textContent=f.t.toFixed(6);$('minimum').textContent=(100*f.minimum).toFixed(3)+'%';$('bondValue').textContent=(216-f.broken)+' / 216';$('groupValue').textContent=f.groups;$('largestValue').textContent=f.largest+' / 55';
+ $('bodyState').textContent=f.groups===1?'仍为一块':f.groups+' 个连通块';
+ $('play').textContent=active?'暂停':frame===m.thin?'从头播放':frame===m.frames.length-1?'重播':'播放';
+ const e=+$('threshold').value,n=f.ax.filter(v=>v>e).length,nf=scale.filter(v=>Math.abs(v)>e).length;
+ $('resolutionText').textContent='此刻自由组可分辨 '+nf+' 个方向，材料组可分辨 '+n+' 个方向。';
+ const dwell=m.dwell.find(v=>Math.abs(v[0]-e)<1e-12);$('dwellTwo').textContent=dwell[2].toFixed(6);$('dwellOne').textContent=dwell[1].toFixed(6);
+ let msg;
+ if(frame===0)msg='同一组初始位置与零相对速度。右侧的连接键和排斥会影响随后变形。';
+ else if(Math.abs(f.t-PI/2)<1e-10)msg='中心恰好穿过轴心。自由组两个方向同时聚焦，材料组仍保留三个非零尺度。';
+ else if(frame===m.thin)msg='当前是这组材料的已计算最薄帧。'+(chosen===0?'仅有 4 条键断裂，55 个节点仍连为一块。':'最薄尺度为初始的 '+(100*f.minimum).toFixed(2)+'%，最大连通块有 '+f.largest+' 个节点。');
+ else if(frame===m.frames.length-1)msg='中心已返回初始半径。当前宽度包含全部分离节点，最大连通块仍有 '+f.largest+' 个节点。';
+ else msg=(f.t<PI/2?'中心正在接近轴心。':'中心已经穿过轴心。')+(n===2?'以当前精度只能分辨出材料的两个主方向。':'材料保持正厚度，主尺度由全部 55 个节点计算。');
+ $('materialNote').textContent=msg;materialCurve(m,f);
+ document.querySelectorAll('[data-material]').forEach((b,i)=>{b.classList.toggle('active',i===chosen);b.setAttribute('aria-pressed',i===chosen)});
+}
+function stop(){cancelAnimationFrame(active);active=0}
+function nearest(m,t){let j=0,b=Infinity;m.frames.forEach((f,i)=>{const d=Math.abs(t-f.t);if(d<b){j=i;b=d}});return j}
+function go(i){stop();frame=i;showMatter()}
+$('clock').oninput=e=>go(+e.target.value);$('threshold').onchange=showMatter;
+$('release').onclick=()=>go(0);$('cross').onclick=()=>go(nearest(DATA.materials[chosen],PI/2));$('thin').onclick=()=>go(DATA.materials[chosen].thin);$('last').onclick=()=>go(DATA.materials[chosen].frames.length-1);
+document.querySelectorAll('[data-material]').forEach((b,i)=>b.onclick=()=>{stop();chosen=i;frame=DATA.materials[i].thin;showMatter()});
+$('play').onclick=()=>{if(active){go(frame);return}const m=DATA.materials[chosen],start=(frame===m.thin||frame===m.frames.length-1)?0:m.frames[frame].t,t0=performance.now();function tick(now){const t=start+(now-t0)/4200;if(t>=PI){go(m.frames.length-1);return}frame=nearest(m,t);active=requestAnimationFrame(tick);showMatter()}active=requestAnimationFrame(tick)};
+for(const [id,a,e] of [['face',0,0],['edge',PI/2,0],['oblique',.6,.2]])$(id).onclick=()=>{az=a;el=e;showMatter()};
+for(const id of ['free','solid']){let drag;const cv=$(id);cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;az+=(e.clientX-drag[0])*.012;el+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];showMatter()};cv.onlostpointercapture=()=>drag=null;cv.onkeydown=e=>{const k=e.key;if(k.startsWith('Arrow')){e.preventDefault();az+=.12*((k==='ArrowRight')-(k==='ArrowLeft'));el+=.12*((k==='ArrowDown')-(k==='ArrowUp'));showMatter()}}}
+$('curve').onpointerdown=e=>{const rect=$('curve').getBoundingClientRect();go(nearest(DATA.materials[chosen],Math.max(0,Math.min(PI,(e.clientX-rect.left-49)/(rect.width-62)*PI))))};
+function stress(r,mu=1){const h=(1-r)*(1+r),q=h?h*h*log(h):0,den=2880*PI*PI,shift=log(mu)/(96*PI*PI);
+ const A=h*h*(DATA.A+shift)+(2+4*h+10*h*h-15*q)/den,B=h*h*(DATA.B-shift)+(2+4*h-30*h*h+15*q)/den,C=h*h*(DATA.B-shift)+(-6-12*h-6*h*h+15*q)/den;
+ return[-A,A,B,C];
+}
+function showQuantum(){const r=+$('radius').value/1000,mu=+$('mu').value,v=stress(r,mu),arr=Array.from({length:121},(_,i)=>[i/120,stress(i/120,mu)]),all=arr.flatMap(v=>v[1]),lo=Math.min(...all),hi=Math.max(...all),pad=.1*(hi-lo);
+ const gr=chartFrame('quantumPlot',lo-pad,hi+pad,'圆半径比 r',1);if(gr){const{c,p}=gr;['#2b6ea7','#18887f','#b46b2b','#9556ab'].forEach((col,i)=>line(c,arr.map(v=>p(v[0],v[1][i])),col,1.9));line(c,[p(r,lo-pad),p(r,hi+pad)],'#657c86',1,[3,3]);c.fillStyle='#526d78';c.fillText('× 10⁻³',49,10)}
+ for(const[id,n]of [['qEnergy',0],['qAzimuth',1],['qRadial',2],['qCircle',3]])$(id).textContent=v[n].toFixed(9);
+ $('rValue').textContent=r.toFixed(3);$('quantumPlace').textContent=r===0?'轴心的静止标架':r===1?'外端极限的静止标架':'当前位置的静止标架';
+ $('qExplanation').textContent=r===0?'径向与圆周压力相等，两个横向方向在轴心光滑衔接。':r===1?'外端的能量与压力有限。此处显示 r → 1 的解析极限。':'各分量来自同一应力张量，同时满足径向守恒与四维共形异常关系。';
+}
+$('radius').oninput=showQuantum;$('mu').onchange=showQuantum;
+function showSpectrum(){const gr=chartFrame('spectrum',-5,240,'圆周波数 |j|',5);if(!gr)return;const{c,p}=gr;
+ for(let n=0;n<3;n++){const row=DATA.vectors.filter(v=>v[1]===n&&v[3]);const col=['#1b8782','#377da7','#b17137'][n];line(c,row.map(v=>p(v[0],v[2])),col,1.5);row.forEach(v=>{c.beginPath();c.arc(...p(v[0],v[2]),3.5,0,2*PI);c.fillStyle=col;c.fill()})}
+ const a=p(0,-2);c.strokeStyle='#929292';c.beginPath();c.arc(...a,4,0,PI*2);c.stroke();
+}
+for(const id of ['matter','quantum','stability'])$('tab-'+id).onclick=()=>{stop();tab=id;for(const t of ['matter','quantum','stability']){$(t).hidden=t!==id;$('tab-'+t).setAttribute('aria-selected',String(t===id))}refresh()};
+function refresh(){if(tab==='matter')showMatter();if(tab==='quantum')showQuantum();if(tab==='stability')showSpectrum()}
+new ResizeObserver(refresh).observe(document.querySelector('main'));refresh();
+</script></html>

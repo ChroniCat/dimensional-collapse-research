@@ -1,5 +1,32 @@
 # 空间降维研究
 
+## 第六轮 · 同一个正则轴上的物体、量子场与引力扰动
+
+**一个仍连成整块的样品，可以短暂压到初始厚度的约 4.88%，随后回弹。** 三条路线现在共同使用第五轮的正则轴精确解，固定 $\ell=1$。新增的[离线研究页 axis_lab.html](results/axis_lab.html)同时展示材料变形、量子应力和普通扰动的谱界。下载后直接用浏览器打开，无需联网或安装依赖。
+
+先选“弱 · $\omega=0.5$”，依次查看“释放”“中心穿轴”“物体最薄”，再切换正面、侧面。两侧是同一时刻、同一比例尺下的自由粒子与材料节点。材料位置来自实际积分帧，自由对照使用解析式。分辨阈值只改变能分辨几个方向的判断，不改变节点运动。画面显示同时面上的几何位置，尚未模拟光线传到相机的过程。
+
+| 路线 | 第六轮结果 | 条件与尚未完成的部分 |
+|---|---|---|
+| [M2 材料](theory/M2-axis-material.md) | 弱材料最薄时三轴比例约 $(0.201618,1.418592,0.0488437)$，216 条键中仅断 4 条，55 点仍连为一块；5% 阈值下只分辨两个方向的时长约为 0.017389 | 局域潮汐、全对接触排斥和示例断键模型。三轴对齐样品严格不共面；实际材料参数和自引力尚未加入 |
+| [M3 量子](theory/M3-axis-quantum.md) | 发现精确共形乘积，求出新增共形标量的完整一圈应力。指定约定下轴心静止能量密度约 $-0.0009400623\,L_{\rm ext}^{-4}$，同一下落者约 $-0.007605492\,L_{\rm ext}^{-4}$，均有限 | 无质量共形耦合探针、欧氏态、$\mu L_{\rm ext}=1$，未另加有限曲率平方反项。原最小耦合场的完整应力与量子反作用仍待计算 |
+| [M4 几何](theory/M4-axis-stability.md) | 全部整数圆周波数下，普通标量型有严格谱界 $\Lambda\ge1$，普通矢量型最低允许值为 $4\sqrt2$ | 轴光滑、指定 Friedrichs 闭包及度量重建无源条件。尚缺特殊切片谐波、一般初值问题及非线性稳定性 |
+
+另完成[有限尺寸自由云的精确同时性检验](theory/M4-axis-finite.md)。无穷小测地偏离在穿轴时有两个方向归零；对有限 FCC 点集，在中心落体者的 Fermi 同时面上，两个归一化残留尺度分别为 $0.982385a+O(a^2)$ 与 $3.04811a^2+O(a^3)$。在材料格距 $a=10^{-5}L_{\rm ext}$ 下，它们远小于材料组的百分比厚度。这项自由对照不构成有限固体全程近似误差的严格上界。
+
+**本轮确定的是指定模型中的聚焦、变形和扰动性质。正则轴附近仍有三个局域空间方向，尚未得到一片三维空间持续转化为二维的机制。**
+
+[第六轮研究检查点](research-log/round6.md) · [完整数据审计](validation/audit_round6.py) · [浏览器检查](validation/check_axis_lab.py)
+
+~~~bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s validation -q
+python -m validation.axis_stability_proof
+python -m validation.audit_round6
+python -m experiments.round6 --output reproduced --jobs 4
+python -m validation.audit_round6 reproduced
+~~~
+
 ## 第五轮 · 圆周缩到零，空间还剩几个方向？
 
 [穿轴实验](results/axis.html) · [晶格断裂对照](results/orientation.html) · [第五轮检查点](research-log/round5.md) · [数据审计](validation/audit_round5.py)
@@ -183,4 +210,4 @@ for speed in (0.0, -0.45, -0.60):
     print(speed, theory.critical_v, theory.outcome, measured)
 ```
 
-无相互作用极限和加入粒子间相互作用后的对照见 [M2](theory/M2.md)。三个方向的最新研究边界及恢复入口见[第五轮检查点](research-log/round5.md)。
+无相互作用极限和加入粒子间相互作用后的对照见 [M2](theory/M2.md)。三个方向的最新研究边界及恢复入口见[第六轮检查点](research-log/round6.md)。
