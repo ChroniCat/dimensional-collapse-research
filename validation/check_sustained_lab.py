@@ -33,6 +33,11 @@ def check(folder, executable='/usr/bin/chromium', screenshot=None):
         page.locator('#kSlider').evaluate('(e)=>{e.value=e.max;e.dispatchEvent(new Event("input"))}')
         assert page.locator('#kDimension').inner_text()=='2.000000'
         page.locator('#tab-string').click()
+        assert page.locator('#sInitialCount').inner_text()=='3.000000'
+        assert page.locator('#sFinalCount').inner_text()=='2.000000'
+        page.locator('#sProbe').select_option('.3')
+        assert float(page.locator('#sFinalCount').inner_text())>2
+        page.locator('#sProbe').select_option('.1')
         first=page.locator('#sCoupling').inner_text()
         page.locator('#sTime').evaluate('(e)=>{e.value=20;e.dispatchEvent(new Event("input"))}')
         assert first==page.locator('#sCoupling').inner_text()

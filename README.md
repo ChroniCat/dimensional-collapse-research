@@ -1,5 +1,62 @@
 # 空间降维研究
 
+## 第十轮 · 持续机制、稳定终态与可观测维数
+
+**本轮得到两类有明确适用范围的持续机制。** 自主 Casimir 紧致化有开放捕获区间和永久低能二维定理；采用已发表的闭弦快子凝聚解，并对六个旁观方向作普通紧致化后，可以构造三个大空间方向到两个大空间方向的晚期理论。第二类不预先把被消去的方向卷成小圆，但依赖特定弦真空及渐近终态。
+
+[离线交互页 sustained_dimension.html](results/sustained_dimension.html) · [本轮完整研究记录](research-log/round10.md) · [可恢复核心检查点](research-log/round10-checkpoint.md) · [联合审计](results/round10-verification.json)
+
+| 机制 | 已得到的结论 | 适用边界 |
+|---|---|---|
+| [自主捕获](theory/M2-sustained-effective-phase.md) + [Casimir 势](theory/M3-casimir-stabilization.md) | 明确场谱的势具有唯一有限零极小与右势垒；从任意有限大半径出发存在开放捕获速度区间；进入紧能量阱后，半径趋稳、未来完备，并永久满足指定探针误差界 | 齐次、两导数、准静态一圈有效理论；圆周仍有非零半径，局域维数仍为 3 |
+| [紧致 Kasner 几何](theory/M4-sustained-collapse.md) | 圆半径按 t⁻¹ᐟ³ 永久减小，曲率按 t⁻⁴ 衰减；固定尺度几何趋向平面，热核门槛可明确求出 | 已有 KK 粒子与 Casimir 应力的相对反作用增长，尚非一般量子初态的稳健吸引子 |
+| [弦论维数淬灭](theory/M5-string-dimension-quench.md) | 原来非紧致的 Y 方向在晚期世界面理论中退出，反作用维持中心荷；选定普通 T⁶ 后，大空间 3→2，总空间 9→8；逐类证明该紧致终态无快子 | UHE10→HE9 模型；有限时刻仍有重场；没有现实标准模型初态或全局非微扰完成 |
+| [目标时空探针](theory/M5-target-space-probe.md) | 用 canonical 费米子的空间 Dirac 平方热核与低能态计数区分两端；内部 KK 未开放时，态数标度从 E³ 变为 E²；另控制有限时间世界面单模及指定圆周核的误差 | 比较两个端点的惯性空间切片；世界面核尚未转换成满足物理弦约束的有限时间目标传播余项 |
+
+维数淬灭机制来自 [Hellerman–Swanson 的精确解](https://arxiv.org/abs/hep-th/0612051)及[稳定 E₈ 终态](https://arxiv.org/abs/0710.1628)，本仓库不宣称发现该原始机制。新的工作是对本项目所需大空间维数的具体选取、普通环面谱的检查、持续弱耦合区域及观测量的推导与复现。
+
+### 稳定紧致化的具体结果
+
+主例使用 100 个无质量实标量、100 个质量为 m 的周期 Majorana 场，以及两种领先引力偏振。调节正真空项后，
+
+$$
+mR_*=0.3853747735,\qquad R_b/R_*=1.6062229514.
+$$
+
+在 $u=\log(R/R_*),\;\tau=\sqrt N m^2t_E/M_4$ 变量中，
+
+$$
+u'=v,\qquad v'=-2hv-\tfrac12U'(u),\qquad
+h^2=v^2+U,\qquad (v^2+U)'=-4hv^2\le0.
+$$
+
+取初始 $R_i/R_*=100$，数值稳定流形给出约
+
+$$
+-621.644966<v_i<-35.041256
+$$
+
+的捕获窗。示例 $v_i=-100$ 在约 $\tau=45.2426$ 降到逃逸势垒以下。之后更低能量条件给出永久 $R<1.05R_*$；所记录的严格数值裕量时刻为 $\tau\simeq242.4512$。
+
+对固定探针 $E=m/10$，永久半径界使非零圆周模式永远不可激发。保守解析证明给出动量传播子重模相对修正低于 1%；默认参数的更紧数值上界约为 0.539%。空间热核谱维有远小得多的正修正，但它不能当作所有传播误差共同的大小。每个有限时刻仍严格有 $2<d_s<3$。
+
+这些浮点阈值有独立积分变量、容差及势积分核验，但没有区间轨迹认证。严格部分是势的全局形状、捕获区间的存在性与条件满足后全部未来的蕴含。完整时变量子应力及一般非齐次稳定性尚未闭合。
+
+### 验证与重建
+
+全轮通过 **42 项新模块测试、22 表 / 3,151 行联合审计及 23 个产物逐字节重建**。包括独立连续积分、不同动力学变量、Bessel/Hankel 与 Cauchy ODE 比较、目标时空整数动量和及有理证书。离线页面通过 Node 数据与交互逻辑检查；当前环境的 Chromium 包装器缺少浏览器二进制，因此不声称完成真实浏览器渲染或移动布局验证。
+
+```bash
+python -m unittest validation.test_compact_kasner validation.test_casimir_stabilization validation.test_effective_dimension validation.test_radion_capture validation.test_string_quench validation.test_string_target_probe validation.test_worldsheet_quench_bounds -q
+python -m experiments.round10 --output reproduced10
+python -m validation.audit_round10 reproduced10
+node validation/check_sustained_lab_logic.js reproduced10/sustained_dimension.html
+# 有完整 Chromium 的机器可运行真实浏览器检查：
+python -m validation.check_sustained_lab --results reproduced10 --executable /path/to/chromium
+```
+
+第九轮旧未推送对象在本轮恢复环境时已丢失，详见[恢复说明](research-log/round9-recovery.md)。本轮在可核验的第八轮远端基线上重建，没有把旧测试或旧文件计入新成果。
+
 ## 第八轮 · 同时形状、实际成像与三个理论缺口
 
 **三条路线继续使用同一个正则轴：得到任意方向的连续能量–厚度界，算出原最小耦合场的径向应力，并把一个特殊静态扇区的数值证据升级为严格无核证明。** 新增[离线交互页 axis_round8.html](results/axis_round8.html)，首次把有限自由云的光传播时间、相机视角和频移接入可视化。

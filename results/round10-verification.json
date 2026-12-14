@@ -14,6 +14,14 @@
     "max_heat_error": 4.440892098500626e-16,
     "persisted_claim": "analytic thresholds, not table extrapolation"
   },
+  "target_probe": {
+    "tables": 3,
+    "rows": 86,
+    "max_heat_relative": 1.9984014443252818e-15,
+    "max_dimension_absolute": 8.881784197001252e-16,
+    "max_count_relative": 2.220446049250313e-16,
+    "max_worldsheet_error_bound_ratio": 0.10705990339885582
+  },
   "capture": {
     "tables": 5,
     "rows": 637,
@@ -30,8 +38,8 @@
     "rows": 1395,
     "proof_scope": "specified worldsheet model; six spectator compact dimensions; late endpoint, not finite-time removal"
   },
-  "tables": 19,
-  "rows": 3065,
+  "tables": 22,
+  "rows": 3151,
   "sha256": {
     "casimir_controls.csv": "138dcea21f7edfb5b10bc05f677a1a81d7df4ccfa84339a2ab904048fa6f7d57",
     "casimir_kernel.csv": "a05d604e314e72b3302ed5a2a239c7bd454960fda1aeae5b90a47268af8f1f85",
@@ -42,16 +50,19 @@
     "compact_kasner_nec.csv": "d830b0bc16a50be1d05c0535648336c09103727a404832629ddcecde4d0d9a23",
     "compact_kasner_probe.csv": "530727b5b6609f7bdf5885c80b80bfdbe6d53073a2f500322798110a4c53bad7",
     "compact_kasner_thresholds.csv": "85333b5636ef1297b4cd6b0b8c6c6848b4921ce8a20466d3fdb5a0a09286cfa9",
-    "radion_capture_controls.csv": "0133a6be8a2cfc2e6ae0051b4b2c123113d876c14c289adc1fc833f98ecf1049",
-    "radion_capture_gates.csv": "efcc23a04ca009034d5789ecf4035df7ef9d3ae84b7ec42eaef27de65a5a51f6",
-    "radion_capture_history.csv": "b6004ce197cd7696e4a0c89b29cc350f0b6891258d7b2de01bc5a03a816d45ac",
-    "radion_capture_separatrices.csv": "aaeae32998b932fb7cedf0db68dd2403b35fc26ad2f9e00cf3dc17f63b10d22b",
-    "radion_capture_shooting.csv": "3bf9b693dc0b9090abe8287e6cc4fcb59f6ccd97f2fbffdd87aa2247183a09e9",
-    "string_quench_central_charge.csv": "6a834e6f85734610e7a07101d332d3a0995daef54b37b970b8103a79403efa31",
-    "string_quench_gates.csv": "dba98b64784e0d6f463075dcae6a7eec7068548a0b73c6b3105dad9dd80917a3",
-    "string_quench_history.csv": "88aaa3d227ce1e8620be726124de669d65fe09cbd83d66cfc288a5a76bee5b92",
-    "string_quench_oscillator.csv": "906be31f4f006492689d6c6be9b9d2c225b9c9e0e9b2ca5548d4fddcb35dd058",
-    "string_quench_winding.csv": "fd47de9bc95ff9b3b7b9a8988c236463b9398cca0de758494c7beae9be1e8be8"
+    "radion_capture_controls.csv": "6a41e511b28e06db1e707606bf2ddd8414d98e5f62f258365af25f593cb88371",
+    "radion_capture_gates.csv": "b3d4e3974cc5285b7be07455fa676fc8d07124444d92ae6afaccfb0586ae5250",
+    "radion_capture_history.csv": "60433aa4bdd0ef6e927dd149eb96ae8678f067bf33277251481a5a19c7cc8d5f",
+    "radion_capture_separatrices.csv": "a98e1385b6e9717dc27ef20dec04128caef5c52a16b2205ebc25e9a0c8baa921",
+    "radion_capture_shooting.csv": "e01a8e176cf3cce61ee1903c0c2b08173def2c05e2c60766b09cdc8af3782996",
+    "string_quench_central_charge.csv": "8164a2c9bec0c265e12982cafdbfc15f8145ed8e8db27432dc8b655ffe588d60",
+    "string_quench_gates.csv": "00e371767e7dcae2238d00e144a63b24da8c74129228cee9156690f62055295d",
+    "string_quench_history.csv": "24425565b5524441bba4ff9ed418f2deba231cd47fcd9fe218e3166c8bcce811",
+    "string_quench_oscillator.csv": "ea0a5e7e3f2b8fe53e6b184a6417e38c4ef0278d02a9211d538922875746a8d7",
+    "string_quench_winding.csv": "df9c7a946f71153cd31ed40ddf27471a4410e66ac11e60f26d5ea532340ec820",
+    "string_target_heat.csv": "0abf6fd76578b4989ca18e276bb1ea8d80ff522a21cb364665cab261689e9ee5",
+    "string_target_states.csv": "0df6f7e7b2c6b114b6ef5897df4106da17094fb43d6106036df0167a55e02052",
+    "string_target_worldsheet.csv": "f24e163ccbee652350cdc1a2209ea8362008f593adc81592e9e4e95d93542e5d"
   },
   "viewer": {
     "logic": "Node VM data/control check available",

@@ -15,7 +15,8 @@ def run(output):
     history=rows(out/'radion_capture_history.csv')
     slim=[{k:r[k] for k in ('tau','radius_ratio','radius_m','energy')} for r in history]
     kasner=[r for r in rows(out/'compact_kasner_history.csv') if r['case']==0]
-    payload=dict(capture=slim,kasner=kasner,gates=rows(out/'radion_capture_gates.csv'))
+    payload=dict(capture=slim,kasner=kasner,gates=rows(out/'radion_capture_gates.csv'),
+                 target=rows(out/'string_target_states.csv'))
     text=Path(__file__).with_suffix('.html').read_text(encoding='utf-8')
     text=text.replace('__DATA__',json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False))
     (out/'sustained_dimension.html').write_text(text,encoding='utf-8')

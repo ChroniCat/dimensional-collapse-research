@@ -8,6 +8,7 @@ from pathlib import Path
 
 from validation.audit_casimir_stabilization import audit as casimir_audit
 from validation.audit_compact_kasner import audit as kasner_audit
+from validation.audit_string_target_probe import audit as target_audit
 
 
 def read(folder,name):
@@ -22,7 +23,7 @@ def read(folder,name):
 
 def audit(folder,write_report=False):
     folder=Path(folder)
-    results=dict(casimir=casimir_audit(folder),kasner=kasner_audit(folder))
+    results=dict(casimir=casimir_audit(folder),kasner=kasner_audit(folder),target_probe=target_audit(folder))
     h=read(folder,'radion_capture_history.csv');g=read(folder,'radion_capture_gates.csv')
     assert len(h)==605 and len(g)==2
     last_time=-1.;last_energy=float('inf');max_constraint=0.
@@ -94,7 +95,7 @@ def audit(folder,write_report=False):
     results['string']=dict(tables=5,rows=len(cc)+len(sh)+len(winding)+len(modes)+len(sg),
                            proof_scope='specified worldsheet model; six spectator compact dimensions; late endpoint, not finite-time removal')
     files=sorted([p for p in folder.iterdir() if p.name.startswith(('casimir_','compact_kasner_',
-                   'radion_capture_','string_quench_')) and p.suffix=='.csv'])
+                   'radion_capture_','string_quench_','string_target_')) and p.suffix=='.csv'])
     results['tables']=len(files);results['rows']=sum(len(read(folder,p.name)) for p in files)
     results['sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     results['viewer']=dict(logic='Node VM data/control check available',

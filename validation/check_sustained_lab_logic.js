@@ -29,6 +29,9 @@ get('cEnergy').value='1';get('cEnergy').oninput();assert(Number(get('cModes').te
 get('cEnergy').value='-1';get('cEnergy').oninput();assert.equal(get('cModes').textContent,1);assert(get('cExcess').textContent.startsWith('严格 > 2'));
 tabs[1].onclick();for(let i=0;i<run('DATA.kasner.length');i++){get('kSlider').value=String(i);get('kSlider').oninput();assert(!get('kDimension').textContent.includes('NaN'))}
 tabs[2].onclick();let coupling=get('sCoupling').textContent;
+assert.equal(get('sInitialCount').textContent,'3.000000');assert.equal(get('sFinalCount').textContent,'2.000000');
+get('sProbe').value='.3';get('sProbe').oninput();assert(Number(get('sFinalCount').textContent)>2);
+get('sProbe').value='.1';get('sProbe').oninput();assert.equal(get('sKk').textContent,'0.000%');
 for(let t=0;t<=20;t+=.1){get('sTime').value=String(t);get('sTime').oninput();assert.equal(get('sCoupling').textContent,coupling);assert(!get('sMass').textContent.includes('NaN'))}
 get('sSpace').value='0';get('sSpace').oninput();assert.equal(get('sCoupling').textContent,'1.000e-6');
 tabs[2].onkeydown({key:'Home',preventDefault:noop});assert.equal(tabs[0].attrs['aria-selected'],'true');
