@@ -12,7 +12,7 @@
 
 完成四项相互衔接但适用范围不同的工作：
 
-1. 原 UHE10 一致经典扇区的完整纵向重建；固定背景完整 Y 玻色圆周的增长能隙。
+1. 原 UHE10 一致经典扇区的完整纵向重建；固定背景完整 Y 玻色圆周及辅助 Ramond 重多重态的增长能隙。
 2. 指定自由重场初态的精确 in/out 变换、真空权重及零模条件。
 3. 四维目标 Dirac 场中具有自然零点能抵消的轻态分支，以及全部未来的二维传播界。
 4. 两个弦端点中，紧时间/紧空间支持的局域场响应及其可重复实验、条件误差预算。
@@ -73,8 +73,43 @@ M\ge\max\{1,10\gamma,62\gamma^2/5\}
 \implies Q_{\rm out}(H_Y-E_{\rm out})Q_{\rm out}\ge\tfrac M2Q_{\rm out}.
 \]
 
-这是完整实 Y 玻色场的 Fock 空间结论，不限于采样模式。但它仍未含完整异质弦的
-费米子、ghost、GSO、BRST 物理内积；后续必须继续这些步骤，不能只改定理名称。
+这是完整实 Y 玻色场的 Fock 空间结论，不限于采样模式。本轮随后继续纳入费米伙伴，
+完成了下一节的重多重态扩展；完整异质弦的 ghost、GSO、BRST 物理内积仍需继续，
+不能只改定理名称。
+
+### 2.1 本轮追加闭合：完整辅助 Ramond 重多重态
+
+[新增附录](../theory/M5-ramond-multiplet-gap.md)在同一背景与整数周期边界下处理
+\(Y+(\psi^Y,\widetilde\lambda)\)。正整数的费米动量对有四个 Fock 态，瞬时能谱
+为 \((-\omega,0,0,+\omega)\)；每对的 out 真空能差是 \(2\omega|b_F|^2\)。
+Ramond 零模是一份复费米振子，\(M>0\) 时本征方向不转动，真空能差为零。
+
+对瞬时 SU(2) 基的精确方程做两次分部积分，得到
+
+\[
+|b_F(n)|\le\frac{\gamma M/4+\gamma^2/8}{n^2},\qquad n\ge\gamma.
+\]
+
+结合低模的局部单调界，证明完整费米和 \(D_F\le\gamma^2\)，故
+
+\[
+D_{\rm heavy}=D_B+D_F\le\frac{41}{10}\gamma^2.
+\]
+
+同一整数模截止下的瞬时 B/F 零点能逐项抵消，瞬时最低激发为 M。真空比较引理给
+
+\[
+\boxed{M\ge\max\{1,10\gamma,82\gamma^2/5\}
+\implies Q_{\rm out}(H_{\rm heavy}-E_{\rm out})Q_{\rm out}\ge\tfrac M2 Q_{\rm out}.}
+\]
+
+样例 \(M=10,\gamma=1\) 的更紧解析公式给 gap 下界的浮点评估约为 9.3219013097。
+无需浮点评估的统一半 gap 证书从 \(M\ge16.4\) 开始。该附录仍限于辅助 Ramond
+重 Fock 空间，尚未实施 GSO/BRST，也没有覆盖 NS spin structure。
+
+进一步利用两个真空投影的夹角，任意瞬时重场能量期望不超过 E 的归一化态满足
+\(\langle Q_{out}\rangle\le\min\{1,(\sqrt E+\sqrt{41/10}\gamma)^2/M\}\)。
+这给出有限能量态族趋近轻通道的条件界；它没有承诺一个任意初态的能量会自动有界。
 
 ## 3. 能否进入轻态：精确权重
 
@@ -175,14 +210,14 @@ A_3=0,\qquad A_2>0.
 
 ## 6. 验证、文件与下一跳
 
-四个新增核心模块有 27 项测试，另复跑直接依赖的 4 项旧 Volterra 测试，合计
-31 项通过。联合保存数据审计覆盖 19 表、311 行；数值图包含 4 组来源与范围分开
-标示的结果。重建入口及 manifest：
+五个新增核心模块有 31 项测试，另复跑直接依赖的 4 项旧 Volterra 测试，合计
+35 项通过。联合保存数据审计覆盖 20 表、323 行；20 张表和 1 张数值图均完成
+隔离目录逐字节重建。数值图的 4 组来源与范围分开标示。重建入口及 manifest：
 
 ```bash
-python -m unittest validation.test_lightcone_constraints validation.test_quench_state_transfer validation.test_local_dimension_probe validation.test_null_waveguide validation.test_worldsheet_quench_bounds -q
+python -m unittest validation.test_lightcone_constraints validation.test_ramond_multiplet_gap validation.test_quench_state_transfer validation.test_local_dimension_probe validation.test_null_waveguide validation.test_worldsheet_quench_bounds -q
 python -m experiments.round11 --output reproduced11 --jobs 4
-python -m validation.audit_round11 reproduced11 --write-report
+python -m validation.audit_round11 reproduced11 --compare-with results --write-report
 ```
 
 所有解析界都有推导；浮点表格的独立一致性不冒充区间算术。交叉审阅记录位于

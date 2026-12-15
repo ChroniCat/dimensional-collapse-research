@@ -36,13 +36,16 @@
     "analytic_statement": "all-future compressed evolution error <= 6 epsilon0 / 5",
     "verification": "passed"
   },
-  "tables": 19,
-  "rows": 311,
-  "artifacts": 20,
+  "ramond_heavy_multiplet": {
+    "ramond_multiplet_gap.csv": 12
+  },
+  "tables": 20,
+  "rows": 323,
+  "artifacts": 21,
   "date": "2026-12-15",
   "proof_scope": {
     "classical_string": "improved constraints; consistent bosonic subsector; periodic longitudinal completion",
-    "quantum_circle": "full Y boson Fock; out-vacuum orthogonal compression; not heterotic BRST",
+    "quantum_circle": "full Y boson and auxiliary Ramond heavy multiplet Fock; out-vacuum orthogonal compression; not heterotic BRST",
     "state_transfer": "specified auxiliary initial states; exact modes and infinite-product tails",
     "target_channel": "fixed Dirac mass profile; positive-p band; conserved light-front norm; all-future bound",
     "local_probe": "compact field CAR response at free endpoints; conditional KK/potential budget",
@@ -69,6 +72,11 @@
     "quench_state_ode.csv": "e5f83befab8b9739d8a2952a519160873b1f8b4832f8774fb29776257e167351",
     "quench_state_products.csv": "b595e924dc2dac086b37929bd9d7917d805d94963d967f93b4632360ab628871",
     "quench_state_zero.csv": "53bc0fccc49bc251b33657d5370f3175f785ceb98c37a94ee2ec39dc3660b417",
+    "ramond_multiplet_gap.csv": "50f13fc3651c939a67ebd90be22c780a14ea5f3b838b8973edac0ce7141dc1f0",
     "round11-overview.svg": "82021ca189c652d7ad7c70c72dd0ddf795a24c974a338bab58ee111528efb440"
+  },
+  "isolated_rebuild": {
+    "artifacts": 21,
+    "byte_identical": true
   }
 }

@@ -2,13 +2,13 @@
 
 ## 第十一轮 · 物理约束、态转移与永久低维传播
 
-**本轮把“重模式变重”推进成可审计的能隙、态转移和目标传播三个结果。** 在原弦模型中补齐一致经典扇区的纵向约束，并证明完整横向玻色圆周的增长能隙；另在一个明确的四维目标 Dirac 模型中，得到从有限起始时刻起对全部未来成立的二维传播算子误差界。后一个模型的轻基态由自旋–质量梯度项保护，但其源的引力反作用会增长，因此尚未完成含引力的永久空间维数消失。
+**本轮把“重模式变重”推进成可审计的能隙、态转移和目标传播三个结果。** 在原弦模型中补齐一致经典扇区的纵向约束，并证明辅助 Ramond 重多重态全部圆周模式的增长能隙，含玻色和费米伙伴；另在一个明确的四维目标 Dirac 模型中，得到从有限起始时刻起对全部未来成立的二维传播算子误差界。后一个模型的轻基态由自旋–质量梯度项保护，但其源的引力反作用会增长，因此尚未完成含引力的永久空间维数消失。
 
 [本轮研究记录](research-log/round11.md) · [精确续接检查点](research-log/round11-checkpoint.md) · [联合审计](results/round11-verification.json) · [交叉审阅](validation/round11-review.md)
 
 | 路线 | 已证明的新增结果 | 仍需保留的边界 |
 |---|---|---|
-| [改进约束与全圆周能隙](theory/M5-lightcone-constraints.md) | 任意满足 level matching 的经典横向解有显式周期纵向补全；完整 Y 玻色 Fock 空间上，足够晚时 out 真空正交子空间的能量下界为 M/2，包含全部 UV 模 | 经典一致扇区与量子玻色二次型分别成立；完整异质弦 BRST、GSO、ghost 和统一目标时间尚未接上 |
+| [改进约束](theory/M5-lightcone-constraints.md)与[完整重多重态能隙](theory/M5-ramond-multiplet-gap.md) | 任意满足 level matching 的经典横向解有显式周期纵向补全；辅助 Ramond 重多重态足够晚时的 out 真空正交能量下界为 M/2，包含玻色、费米、零模和全部 UV 尾 | 固定背景、指定周期 spin structure；完整异质弦 BRST、GSO、ghost 和统一目标时间尚未接上 |
 | [态转移](theory/M5-state-transfer.md) | 精确玻色/费米 Bogoliubov 系数、全圆周真空权重、零模准备条件和无限乘积尾界 | 指定辅助初态的投影权重；不是任意物体穿越概率，也不是自动冷却机制 |
 | [目标 Dirac 通道](theory/M5-null-waveguide.md) | 对 m(u,Y)=Ω(u)Y，Dirac 光前约束自然产生 −Ω 项；在固定正 p 带和守恒光前范数中，二维压缩演化的全部未来误差 ≤6βp_max/[5Ω(u₀)] | 指定质量背景；四维度规仍满秩；标量源应力增长，简单 pp-wave 不能补全其引力反作用 |
 | [有限局域观测](theory/M5-local-observables.md) | 紧支撑源/探测器的 CAR 幅度，三大空间维严格为零、二维有严格正下界；固定实验可在 stationary HE9 free endpoint 任意晚重复 | 使用完整局域场与内部零模准备；噪声、非局域自能、弦圈修正和过渡时传播仍需计算 |
@@ -21,12 +21,12 @@
 - **初态不是自动保留：** 非零玻色模早期真空的晚期全真空权重在 γ=1、10、100 时，分别为约 0.998129、0.236804、4.27892×10⁻¹¹。零模必须另行准备，不能套用质量零振子真空。
 - **局域端点信号：** 默认有限协议给 A₃=0、A₂≈0.00542613675，二维解析下界约 0.00291376474。它是有符号传递幅度；加入明确的 KK 泄漏和局部势预算后，仍可保持严格信号分离。
 
-证明与计算已分开记录。当前核心交付通过 **27 项新测试、4 项复用模块回归、19 张表 / 311 行联合审计**；各公式的量子投影、时间切片与范数均明确限定。没有将目标场模型、世界面自由场和弦论端点拼接成已经完成的物理空间降维证明。
+证明与计算已分开记录。完整交付通过 **31 项新测试、4 项复用模块回归、20 张表 / 323 行联合审计，以及 21 个产物逐字节重建**；各公式的量子投影、时间切片与范数均明确限定。没有将目标场模型、世界面自由场和弦论端点拼接成已经完成的物理空间降维证明。
 
 ```bash
-python -m unittest validation.test_lightcone_constraints validation.test_quench_state_transfer validation.test_local_dimension_probe validation.test_null_waveguide validation.test_worldsheet_quench_bounds -q
+python -m unittest validation.test_lightcone_constraints validation.test_ramond_multiplet_gap validation.test_quench_state_transfer validation.test_local_dimension_probe validation.test_null_waveguide validation.test_worldsheet_quench_bounds -q
 python -m experiments.round11 --output reproduced11 --jobs 4
-python -m validation.audit_round11 reproduced11 --write-report
+python -m validation.audit_round11 reproduced11 --compare-with results --write-report
 ```
 
 ## 第十轮 · 持续机制、稳定终态与可观测维数
