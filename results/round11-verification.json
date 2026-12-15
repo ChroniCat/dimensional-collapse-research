@@ -1,0 +1,74 @@
+{
+  "lightcone": {
+    "lightcone_constraints.csv": 27,
+    "lightcone_bosonic_gap.csv": 12
+  },
+  "state_transfer": {
+    "modes": 35,
+    "products": 13,
+    "zero": 41,
+    "ode": 17,
+    "lengths": 27,
+    "fermion": 12,
+    "finite": 12
+  },
+  "local_observations": {
+    "tables": 5,
+    "rows": 47,
+    "tests_of_robust_separation": 11,
+    "max_independent_fourier_absolute": 2.888835004544177e-14,
+    "max_independent_position_absolute": 8.673617379884035e-18,
+    "max_initial_fourier_absolute": 5.235612290932501e-16
+  },
+  "target_channel": {
+    "scope": "Specified target scalar / Dirac good component; positive-p band; not full string BRST",
+    "tables": {
+      "null_waveguide_out.csv": 11,
+      "null_waveguide_propagation.csv": 16,
+      "null_waveguide_counterterm.csv": 5,
+      "null_waveguide_thresholds.csv": 24,
+      "null_waveguide_dirac.csv": 12
+    },
+    "rows": 68,
+    "max_bessel_vs_cauchy_error": 3.7374965813122693e-14,
+    "max_normalization_error": 1.0103029524088925e-14,
+    "max_first_order_dirac_relative_residual": 2.5560952615707804e-10,
+    "analytic_statement": "all-future compressed evolution error <= 6 epsilon0 / 5",
+    "verification": "passed"
+  },
+  "tables": 19,
+  "rows": 311,
+  "artifacts": 20,
+  "date": "2026-12-15",
+  "proof_scope": {
+    "classical_string": "improved constraints; consistent bosonic subsector; periodic longitudinal completion",
+    "quantum_circle": "full Y boson Fock; out-vacuum orthogonal compression; not heterotic BRST",
+    "state_transfer": "specified auxiliary initial states; exact modes and infinite-product tails",
+    "target_channel": "fixed Dirac mass profile; positive-p band; conserved light-front norm; all-future bound",
+    "local_probe": "compact field CAR response at free endpoints; conditional KK/potential budget",
+    "gravity": "linear Yukawa source has growing stress; simple pp-wave completion excluded",
+    "numerics": "floating checks plus analytic inequalities, not interval-certified trajectories"
+  },
+  "sha256": {
+    "lightcone_bosonic_gap.csv": "37e618f627969b4bd5a8214daa1f54a57ba9b5361268846dfbd9b49560a85722",
+    "lightcone_constraints.csv": "7f2f661edb056acaabb818a60b22a0332b561fe2d678cf9a3f279ad5bcff9564",
+    "local_probe_budgets.csv": "7beea913356f8cdf9fbb96160d67860470ee4581148599433e9c5e220e14af69",
+    "local_probe_diamonds.csv": "9fbae789a9cd79a645841b2f0067ccd8d1ffb7621958f60698b2eab5a50e4d3d",
+    "local_probe_fourier.csv": "f6dac1d012c81dafbd9d97df9a89452eb2111940f43ec4983455986735df3d26",
+    "local_probe_position.csv": "f4b6f38c63f22dfe09ae1f363eeee3b6329468de2272822154830627e2b6f089",
+    "local_probe_signals.csv": "7306d7e67cf743b174968b41ef4cc130bb7ac347850d95f94145939caca2139b",
+    "null_waveguide_counterterm.csv": "0597523de9423e6f45dee6fc04b80451b3140249854956654259e3c3dc2ff1b8",
+    "null_waveguide_dirac.csv": "fe601855ea28de9a146c51a472d8524f5f36f20c520598e28847f1231711109f",
+    "null_waveguide_out.csv": "9509c27ac4deaf1924932285c1d99df5061cb3243311879de192260d90021d42",
+    "null_waveguide_propagation.csv": "b5a82fbebe9d774e85567b59abe4b7b0a315dd80335140be61db7967e06c44d2",
+    "null_waveguide_thresholds.csv": "7176961af5cab84b6dbf17a445f91f13e97286a313490af6ecfe6ae4eedaae4d",
+    "quench_state_fermion.csv": "f777f8b2257173cb3c7ca75310c4dcf519b2597313cba927be17d79772c6dff5",
+    "quench_state_finite.csv": "ffc437174811cda74cf634f14be0d2b3bb7b13ba4ecf157dae64332f46cdb14c",
+    "quench_state_lengths.csv": "89eff16e82e09079996d802f6cfa6604a2098fbfba8e159eee5dd6a3f12c68e5",
+    "quench_state_modes.csv": "d0066c6ded671ffe1da1f284db29bfe2f1c2d2772bd37829beffe02ed7d3b8be",
+    "quench_state_ode.csv": "e5f83befab8b9739d8a2952a519160873b1f8b4832f8774fb29776257e167351",
+    "quench_state_products.csv": "b595e924dc2dac086b37929bd9d7917d805d94963d967f93b4632360ab628871",
+    "quench_state_zero.csv": "53bc0fccc49bc251b33657d5370f3175f785ceb98c37a94ee2ec39dc3660b417",
+    "round11-overview.svg": "82021ca189c652d7ad7c70c72dd0ddf795a24c974a338bab58ee111528efb440"
+  }
+}
